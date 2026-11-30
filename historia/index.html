@@ -123,8 +123,8 @@
     .relato{max-width:760px;margin:0 auto}
     .relato .firma{text-align:center;color:#8a8478;font-size:.86rem;margin-bottom:26px}
     .relato .intro{text-align:center;margin:6px 0 30px}
-    .relato .intro h2{color:var(--gold-light);font-size:1.5rem;line-height:1.25;letter-spacing:.5px}
-    .relato .intro .sub{color:var(--gold);letter-spacing:3px;font-size:.95rem;margin-top:8px}
+    .relato .intro h2{color:var(--gold-light);font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;letter-spacing:1px}
+    .relato .intro .sub{color:var(--gold);font-style:italic;letter-spacing:1px;font-size:1rem;margin-top:12px}
     .relato .intro p{font-style:italic;font-size:1.1rem;margin-top:16px;color:#e9e4da}
     .capitulo{border-top:1px solid rgba(201,168,76,.18)}
     .capitulo:last-child{border-bottom:1px solid rgba(201,168,76,.18)}
@@ -453,7 +453,9 @@ async function cargarRelato(){
     const d = await traer("relato.json");
     document.getElementById("relato-firma").textContent =
       `${d.titulo} — ${d.autor}, ${d.fecha}`;
-    // La entrada: el título del relato, «16 AÑOS» y «Todo comenzó una tarde…», antes del primer capítulo.
+    // La entrada: el título grande, la firma («Iván Lafuente, septiembre 2024») y «Todo comenzó una
+    // tarde…», antes del primer capítulo. La firma va ahí, así que la línea chica de arriba se vacía.
+    document.getElementById("relato-firma").textContent = "";
     const ent = d.entrada || [];
     document.getElementById("relato-intro").innerHTML =
       (ent[0] ? "<h2>" + escapar(ent[0]) + "</h2>" : "") +

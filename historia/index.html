@@ -436,10 +436,12 @@ document.addEventListener("keydown", e => {
 
 
 /* ── El relato: "16 años construyendo un sueño" ──────────────────────────────
-   Sale del PDF que escribió Iván en septiembre de 2024; lo convierte a JSON
-   tools/relato_historia.py en el repo de Dorita (ahí está el trabajo fino de
-   rehacer los párrafos, que un PDF no guarda). Vive en el mismo origen que la
-   página, así que no necesita CORS ni R2. */
+   Es la historia que escribió Iván en septiembre de 2024, en la versión corregida
+   para el mural de la academia. El texto vive en el repo de Dorita
+   (marketing/MURAL/2-texto/Historia_completa.md) y lo pasa a JSON
+   marketing/MURAL/3-fuentes/relato_web.py: una corrección se hace allá y sale
+   igual en la pared y acá. Vive en el mismo origen que la página, así que no
+   necesita CORS ni R2. */
 
 async function cargarRelato(){
   try{

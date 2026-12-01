@@ -134,6 +134,8 @@
     }
     /* Mockups de la remera: apaisados con frente y espalda, se ven enteros (sin recorte) */
     .galeria.una img{aspect-ratio:3/2;object-fit:contain}
+    /* El flyer de la remera es vertical (4:5) y ya trae su fondo: se ve entero, sin marco blanco */
+    .galeria.una img.flyer{aspect-ratio:4/5;object-fit:cover;background:#221f1f}
     .pie-foto{text-align:center;color:#777;font-size:.8rem;margin:-4px 0 12px}
 
     /* LIGHTBOX */
@@ -171,6 +173,8 @@
     }
     /* Un talle agotado se ve y no se elige: que exista y no haya dice otra cosa que no existir */
     .opciones input:disabled+label{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+    .rem-stock{color:#ccc;font-size:.9rem;margin:8px 0 4px;line-height:1.5}
+    .rem-stock b{color:var(--gold-light)}
     .opciones input:checked+label{
       background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#0a0a0a;font-weight:bold;
       border-color:var(--gold);
@@ -233,24 +237,23 @@
 
   <div class="wrap">
 
-    <!-- Remera «Mi 2do hogar» (12/11/2026). El precio y los planes los manda Dorita
-         (GET /api/remera-sss): lo escrito acá es solo lo que se ve si no responde. -->
+    <!-- Remera «Mi 2do hogar» (12/11/2026). El precio, los planes y el STOCK por color y talle los
+         manda Dorita (GET /api/remera-sss): lo escrito acá es solo lo que se ve si no responde.
+         01/12/2026: llegaron (solo negras, P a XG) y terminó la preventa. -->
     <h2 class="seccion-titulo" id="remera">Remera «Mi 2do hogar» 👕</h2>
     <p class="seccion-sub">18 años de Salsa Soul Studio · desde el 2008</p>
 
     <div class="card">
-      <span class="remera-tag" id="remTag">PREVENTA</span>
+      <span class="remera-tag" id="remTag">¡YA LLEGARON!</span>
       <h3>Salsa Soul Studio · Mi 2do hogar</h3>
       <p>Logo dorado en el pecho, <b>NY</b> y <b>CALI</b> en las mangas y <b>Mi 2do hogar</b>
-      en la espalda. En negra o blanca 🖤🤍</p>
+      en la espalda. <span id="remColoresTxt">En negra 🖤</span> · La retirás en la academia 📦</p>
       <div class="precios-prod" id="remPrecios">
-        <span class="hoy">95.000 Gs</span>
-        <span class="cuotas">Precio de preventa hasta que lleguen las remeras (después, 135.000) ·
-        en 1 pago o <b style="color:var(--gold-light)">50.000 ahora y 45.000 en diciembre</b></span>
+        <span class="hoy">130.000 Gs</span>
       </div>
+      <p class="rem-stock" id="remStock"></p>
       <div class="galeria una">
-        <img src="img/remera-negra.jpg" alt="Remera Mi 2do hogar negra — frente y espalda">
-        <img src="img/remera-blanca.jpg" alt="Remera Mi 2do hogar blanca — frente y espalda" loading="lazy">
+        <img class="flyer" src="img/remera-flyer.jpg" alt="Remera Mi 2do hogar negra — ya llegó, 130.000 Gs, talles P, M, G y XG">
       </div>
     </div>
 
@@ -263,20 +266,19 @@
         <input type="tel" id="remTel" placeholder="0981 123 456" autocomplete="tel" required>
 
         <label>🎨 Color</label>
-        <div class="opciones">
-          <input type="radio" name="remColor" id="remNegra" value="NEGRA" required><label for="remNegra">🖤 Negra</label>
-          <input type="radio" name="remColor" id="remBlanca" value="BLANCA"><label for="remBlanca">🤍 Blanca</label>
+        <div class="opciones" id="remColores">
+          <input type="radio" name="remColor" id="remNEGRA" value="NEGRA" checked required><label for="remNEGRA">🖤 Negra</label>
         </div>
 
         <label>📏 Talle</label>
-        <p style="color:#999;font-size:.82rem;margin:-4px 0 10px;line-height:1.4">
-          Si después necesitás otro talle, lo cambiamos 😊</p>
+        <p style="color:#999;font-size:.82rem;margin:-4px 0 10px;line-height:1.4" id="remTalleNota">
+          Si después necesitás otro talle, lo cambiamos mientras haya 😊</p>
         <div class="opciones" id="remTalles"></div>
 
-        <div id="remPlanBloque">
+        <div id="remPlanBloque" style="display:none">
           <label>💳 ¿Cómo la pagás?</label>
           <div class="opciones">
-            <input type="radio" name="remPlan" id="remPlan1" value="1" checked><label for="remPlan1" id="remPlan1Txt">1 pago de 95.000</label>
+            <input type="radio" name="remPlan" id="remPlan1" value="1" checked><label for="remPlan1" id="remPlan1Txt">1 pago</label>
             <input type="radio" name="remPlan" id="remPlan2" value="2"><label for="remPlan2" id="remPlan2Txt">50.000 ahora + 45.000 en diciembre</label>
           </div>
         </div>
@@ -286,7 +288,7 @@
 
         <div class="pago-opciones" id="remPago">
           <p style="color:#ddd;text-align:center;margin-top:8px">
-            Completá tu pedido pagando <b style="color:var(--gold-light)" id="remMonto">95.000 Gs</b> 👇
+            Completá tu pedido pagando <b style="color:var(--gold-light)" id="remMonto">130.000 Gs</b> 👇
           </p>
           <a class="btn-pago btn-tarjeta" id="remTarjeta" href="#" target="_blank" rel="noopener">💳 Pagar con tarjeta</a>
           <a class="btn-pago btn-transfer" id="remTransfer" href="#" target="_blank" rel="noopener">📲 Pagar por transferencia (WhatsApp)</a>
@@ -624,14 +626,73 @@
     (function () {
       const WA_DORITA = "595971889475";
       const gsTxt = (n) => Number(n).toLocaleString("es-PY").replace(/,/g, ".");
-      const TALLES_REM = ["P", "M", "G", "XG", "XXG"];
+      const COLOR_TXT = { NEGRA: "🖤 Negra", BLANCA: "🤍 Blanca" };
+      let TALLES_REM = ["P", "M", "G", "XG"];
+      let STOCK = null;   // {color: {talle: libres}} de Dorita; null = no se pudo leer (no se tacha nada)
+      let PREVENTA = false;
       const cont = document.getElementById("remTalles");
-      TALLES_REM.forEach((t) => cont.insertAdjacentHTML("beforeend",
-        `<input type="radio" name="remTalle" id="remT${t}" value="${t}"><label for="remT${t}">${t}</label>`));
+      const colorElegido = () => (document.querySelector('input[name="remColor"]:checked') || {}).value || "";
 
-      // Precio y planes vigentes (si Dorita no responde, queda lo escrito en el HTML)
-      fetch("/api/remera-sss").then((r) => r.json()).then((d) => {
+      // Talles del color elegido: lo agotado se ve tachado y no se elige.
+      function pintarTalles() {
+        const col = colorElegido();
+        const previo = (document.querySelector('input[name="remTalle"]:checked') || {}).value || "";
+        cont.innerHTML = "";
+        TALLES_REM.forEach((t) => {
+          const n = STOCK && col ? ((STOCK[col] || {})[t] || 0) : 1;
+          cont.insertAdjacentHTML("beforeend",
+            `<input type="radio" name="remTalle" id="remT${t}" value="${t}"${n > 0 ? "" : " disabled"}` +
+            `${n > 0 && t === previo ? " checked" : ""}><label for="remT${t}">${t}</label>`);
+        });
+      }
+
+      const coloresConStock = () =>
+        Object.keys(STOCK || {}).filter((c) => TALLES_REM.some((t) => (STOCK[c][t] || 0) > 0));
+
+      // Qué queda, en una línea: «Disponibles: P · M · G · XG» (+ «últimas N» cuando quedan pocas).
+      function pintarStock() {
+        const el = document.getElementById("remStock");
+        if (!STOCK) { el.textContent = ""; return; }
+        const colores = coloresConStock();
+        const partes = colores.map((c) => {
+          const hay = TALLES_REM.filter((t) => (STOCK[c][t] || 0) > 0)
+            .map((t) => STOCK[c][t] <= 3 ? `${t} <small>(últimas ${STOCK[c][t]})</small>` : t);
+          return `${colores.length > 1 ? COLOR_TXT[c] + ": " : ""}<b>${hay.join(" · ")}</b>`;
+        });
+        el.innerHTML = partes.length ? `✅ Disponibles: ${partes.join("<br>")}` : "😔 Se terminaron. ¡Gracias por el aguante!";
+        if (!partes.length) {
+          document.querySelectorAll("#formRemera input, #formRemera button").forEach((x) => (x.disabled = true));
+        }
+      }
+
+      // Colores que quedan (con uno solo, ya viene elegido).
+      function pintarColores() {
+        if (!STOCK) return;
+        const hay = coloresConStock();
+        if (!hay.length) return;
+        const previo = colorElegido();
+        document.getElementById("remColores").innerHTML = hay.map((c) =>
+          `<input type="radio" name="remColor" id="rem${c}" value="${c}" required` +
+          `${(hay.length === 1 || c === previo) ? " checked" : ""}><label for="rem${c}">${COLOR_TXT[c] || c}</label>`).join("");
+        document.getElementById("remColoresTxt").textContent =
+          hay.length > 1 ? "En " + hay.map((c) => (COLOR_TXT[c] || c).split(" ")[1].toLowerCase()).join(" o ") : `En ${(COLOR_TXT[hay[0]] || hay[0]).split(" ")[1].toLowerCase()} 🖤`;
+      }
+      document.getElementById("remColores").addEventListener("change", pintarTalles);
+      pintarTalles();
+
+      // Precio, planes y stock vigentes (si Dorita no responde, queda lo escrito en el HTML)
+      const cargar = () => fetch("/api/remera-sss").then((r) => r.json()).then((d) => {
         if (!d.ok) return;
+        PREVENTA = !!d.preventa;
+        if (d.stock) {
+          STOCK = d.stock;
+          // Un talle que no se compró en ningún color no se muestra (XXG); uno agotado sí, tachado.
+          const algunos = (d.talles || TALLES_REM).filter((t) => Object.values(STOCK).some((c) => t in c));
+          TALLES_REM = algunos.length ? algunos : TALLES_REM;
+          pintarColores();
+          pintarTalles();
+          pintarStock();
+        }
         const precios = document.getElementById("remPrecios");
         if (d.preventa) {
           const p2 = (d.planes.find((x) => x.montos.length === 2) || {}).montos || [];
@@ -640,13 +701,15 @@
             `en 1 pago o <b style="color:var(--gold-light)">${gsTxt(p2[0])} ahora y ${gsTxt(p2[1])} en diciembre</b></span>`;
           document.getElementById("remPlan1Txt").textContent = `1 pago de ${gsTxt(d.precio)}`;
           document.getElementById("remPlan2Txt").textContent = `${gsTxt(p2[0])} ahora + ${gsTxt(p2[1])} en diciembre`;
+          document.getElementById("remTag").textContent = "PREVENTA";
+          document.getElementById("remPlanBloque").style.display = "";
         } else {
-          document.getElementById("remTag").style.display = "none";
           precios.innerHTML = `<span class="hoy">${gsTxt(d.precio)} Gs</span>`;
           document.getElementById("remPlanBloque").style.display = "none";
           document.getElementById("remPlan1").checked = true;
         }
       }).catch(() => {});
+      cargar();
 
       const form = document.getElementById("formRemera");
       const btn = document.getElementById("remEnviar");
@@ -672,12 +735,17 @@
           if (d.ok) {
             const col = d.remera.color === "NEGRA" ? "negra" : "blanca";
             mostrar("ok", `✅ ¡Listo ${datos.nombre.split(" ")[0]}! Anotamos tu remera <b>${col}</b>, ` +
-              `talle <b>${d.remera.talle}</b>.<br>Te avisamos por WhatsApp cuando llegue 📦`);
+              `talle <b>${d.remera.talle}</b>.<br>` +
+              (PREVENTA ? "Te avisamos por WhatsApp cuando llegue 📦" : "La retirás en la academia 📦"));
+            cargar();
             document.getElementById("remMonto").textContent = `${gsTxt(d.monto)} Gs`;
             document.getElementById("remTarjeta").href = d.link_tarjeta;
             const msg = `Hola Dorita! 👕 Pedí mi remera Mi 2do hogar en la web y quiero pagar ${gsTxt(d.monto)} Gs por transferencia`;
             document.getElementById("remTransfer").href = `https://wa.me/${WA_DORITA}?text=${encodeURIComponent(msg)}`;
             pago.classList.add("visible");
+          } else if (d.motivo === "agotado") {
+            mostrar("err", `😔 Justo se terminó el talle <b>${datos.talle}</b>. Elegí otro 👇`);
+            cargar();
           } else if (d.motivo === "datos_invalidos") {
             mostrar("err", "Revisá tu nombre y tu número de WhatsApp 😊");
           } else {

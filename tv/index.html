@@ -1322,32 +1322,10 @@ function videoFalloRapido(ms_arranque){
   return true;
 }
 
-/* Prueba en el GIMNASIO (29/11/2026): un solo <video> que se reusa para todos los
-   videos, en vez de crear uno nuevo por item. En el gym casi todos los videos se
-   clavaban a los ~80 s (archivos sanos, sin esperar la red) y la entrada daba «error
-   al cargar (código 3/4)»: la sospecha anotada el 12/11 es que el reproductor de la
-   tele se queda sin decodificadores. Las otras teles siguen creando uno por item; para
-   probarlo en otra: /tv/<tele>?unvideo=1. Si el gym se sigue clavando igual, la causa
-   es la tele y esto se saca. Los listeners van atados a `signal` y se cortan al
-   terminar cada item: en un elemento reusado, si no, se acumularían toda la noche. */
-const UN_VIDEO = TELE === "gym" || PARAMS.has("unvideo");
-let _videoUnico = null;
-function videoParaItem(){
-  if(!UN_VIDEO) return document.createElement("video");
-  if(!_videoUnico) _videoUnico = document.createElement("video");
-  return _videoUnico;
-}
-
 async function pintarVideo(item){
-  const oyentes = new AbortController();
-  try{ return await _pintarVideo(item, oyentes.signal); }
-  finally{ if(UN_VIDEO) oyentes.abort(); }
-}
-
-async function _pintarVideo(item, signal){
   const t_pedido = performance.now();
   const capa = nuevaCapa();
-  const v = videoParaItem();
+  const v = document.createElement("video");
   v.src = item.url;
   v.autoplay = true; v.muted = !sonidoOk; v.preload = "auto";
   v.setAttribute("playsinline", "");
@@ -1362,8 +1340,8 @@ async function _pintarVideo(item, signal){
     let listo = false;
     const ok = ()=>{ if(!listo){ listo = true; res(); } };
     if(v.readyState >= 3) return ok();
-    v.addEventListener("canplay", ok, {once:true, signal});
-    v.addEventListener("error", ok, {once:true, signal});
+    v.addEventListener("canplay", ok, {once:true});
+    v.addEventListener("error", ok, {once:true});
     setTimeout(ok, CFG.espera_video * 1000);
   });
   /* Segundo intento antes de saltearlo. El 11/11/2026 la tele llevaba anotados 155 "no
@@ -1380,9 +1358,9 @@ async function _pintarVideo(item, signal){
       let listo = false;
       const ok = ()=>{ if(!listo){ listo = true; res(); } };
       if(v.readyState >= 2) return ok();
-      v.addEventListener("loadeddata", ok, {once:true, signal});
-      v.addEventListener("canplay", ok, {once:true, signal});
-      v.addEventListener("error", ok, {once:true, signal});
+      v.addEventListener("loadeddata", ok, {once:true});
+      v.addEventListener("canplay", ok, {once:true});
+      v.addEventListener("error", ok, {once:true});
       setTimeout(ok, resto);
     });
   }
@@ -1455,8 +1433,8 @@ async function _pintarVideo(item, signal){
        tranques que se ven igual desde el salón: esperar datos es la red; tirar frames
        con datos de sobra es el procesador de la tele. */
     let esperas = 0, ms_esperando = 0, desde = 0;
-    v.addEventListener("waiting", ()=>{ if(!desde){ esperas++; desde = performance.now(); } }, {signal});
-    v.addEventListener("playing", ()=>{ if(desde){ ms_esperando += performance.now() - desde; desde = 0; } }, {signal});
+    v.addEventListener("waiting", ()=>{ if(!desde){ esperas++; desde = performance.now(); } });
+    v.addEventListener("playing", ()=>{ if(desde){ ms_esperando += performance.now() - desde; desde = 0; } });
     // Si la tele pasa a standby a mitad, el reloj sigue y el video no: eso no es un
     // tranque, y el server no lo anota.
     let oculta = document.visibilityState !== "visible";
@@ -1488,8 +1466,8 @@ async function _pintarVideo(item, signal){
       }catch(e){}
       res();
     };
-    v.addEventListener("ended", ()=>cerrar(null), {once:true, signal});
-    v.addEventListener("error", ()=>cerrar("error de reproducción"), {once:true, signal});
+    v.addEventListener("ended", ()=>cerrar(null), {once:true});
+    v.addEventListener("error", ()=>cerrar("error de reproducción"), {once:true});
 
     const saltoAlEmpezar = SALTO;
     // `getVideoPlaybackQuality` es el contador del propio navegador: cuántos frames

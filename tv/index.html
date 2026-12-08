@@ -745,6 +745,15 @@ function desdeISO(semanas){
   return new Intl.DateTimeFormat("en-CA", {timeZone:"America/Asuncion"}).format(d);
 }
 
+// La frase de Iván puede traer emojis: la tele los saca (como la historia de Instagram, que
+// los dibujaba como cuadraditos).
+function sinEmojis(t){
+  // new RegExp y no un literal: en un WebView viejo un literal con \p{} rompería TODO el script al cargar
+  try{ return String(t || "").replace(new RegExp("[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\u{FE0F}\\u{200D}]", "gu"), "")
+                                .replace(/\s{2,}/g, " ").trim(); }
+  catch(e){ return String(t || "").trim(); }
+}
+
 // Devuelve las clases AGRUPADAS POR DÍA: la tele muestra todas las fotos de una misma
 // clase juntas, con su fecha en pantalla, en vez de fotos sueltas sin contexto.
 async function fotosDeClases(){
@@ -753,13 +762,19 @@ async function fotosDeClases(){
     const man = await traerJSON(R2 + "/manifest.json");
     const limite = desdeISO(CFG.semanas_galeria || 8);
     const fechas = Object.keys(man.fechas || {}).filter(f => f >= limite).sort().reverse();
+    // Una foto subida con su clase trae su frase y su nivel en `info` (07/12/2026): la tele la
+    // muestra como la historia de Instagram, la frase grande y «Clase de Básico 2 · lunes 7 de
+    // diciembre» abajo. Las fotos sin `info` (las de antes) siguen con la fecha.
     return fechas.map(f => ({
       fecha: f,
-      fotos: (man.fechas[f].fotos || []).map(u => ({
-        tipo:"foto", url:u, fecha:f,
-        titulo: fmtDiaFecha(f),                 // "Sábado 30 de agosto de 2026"
-        subtitulo: man.fechas[f].titulo || "Nuestras clases"
-      }))
+      fotos: (man.fechas[f].fotos || []).map(u => {
+        const inf = (man.fechas[f].info || {})[u];
+        if(inf && inf.frase) return {tipo:"foto", url:u, fecha:f, titulo: sinEmojis(inf.frase) || fmtDiaFecha(f),
+          subtitulo: "Clase de " + inf.nivel + " · " + fmtDiaFecha(f).replace(/^./, c => c.toLowerCase())};
+        return {tipo:"foto", url:u, fecha:f,
+          titulo: fmtDiaFecha(f),               // "Sábado 30 de agosto de 2026"
+          subtitulo: man.fechas[f].titulo || "Nuestras clases"};
+      })
     })).filter(d => d.fotos.length);
   }catch(e){
     console.warn("[TV] manifest de fotos no disponible:", e.message);

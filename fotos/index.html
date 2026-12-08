@@ -68,6 +68,16 @@
     .foto.in{opacity:1;transform:none}
     .foto:hover{border-color:var(--gold)}
     .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+    /* La frase y el nivel de la foto (07/12/2026): los mismos del grupo y de la historia de Instagram */
+    .foto .pie{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;pointer-events:none;
+      background:linear-gradient(transparent,rgba(0,0,0,.82));text-align:center}
+    .foto .pie b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      color:#fff;font-size:.82rem;line-height:1.25;font-weight:600}
+    .foto .pie span{display:block;color:var(--gold-light);font-size:.7rem;margin-top:3px;letter-spacing:.3px}
+    .lb-texto{margin-top:14px;text-align:center;max-width:92vw}
+    .lb-texto b{display:block;color:#fff;font-size:1.05rem;line-height:1.35}
+    .lb-texto span{display:block;color:var(--gold-light);font-size:.85rem;margin-top:4px}
+    .lb-texto:empty{display:none}
     .foto:hover img{transform:scale(1.06)}
 
     /* ESTADOS */
@@ -86,7 +96,7 @@
       display:none;align-items:center;justify-content:center;flex-direction:column;
     }
     .lb.open{display:flex}
-    .lb img{max-width:94vw;max-height:80vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+    .lb img{max-width:94vw;max-height:72vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
     .lb-close{position:absolute;top:16px;right:22px;font-size:2.2rem;color:#fff;cursor:pointer;line-height:1}
     .lb-nav{
       position:absolute;top:50%;transform:translateY(-50%);font-size:2.6rem;color:#fff;
@@ -179,6 +189,7 @@
     <span class="lb-nav lb-prev" onclick="navLb(-1)">‹</span>
     <span class="lb-nav lb-next" onclick="navLb(1)">›</span>
     <img id="lb-img" src="" alt="Foto de la clase">
+    <div class="lb-texto" id="lb-texto"></div>
     <div class="lb-bar">
       <span class="lb-count" id="lb-count"></span>
       <button class="btn-descargar" id="btn-desc" onclick="descargar()">⬇ Descargar</button>
@@ -199,6 +210,7 @@
     let manifest = {fechas:{}};
     let fechaActiva = null;
     let fotosActuales = [];
+    let infoActual = {};     // url → {nivel, frase} de la fecha activa (manifest.fechas[f].info)
     let lbIndex = 0;
 
     function fmtFecha(iso){
@@ -265,6 +277,7 @@
     function mostrar(fecha){
       fechaActiva = fecha;
       fotosActuales = (manifest.fechas[fecha] || {}).fotos || [];
+      infoActual = (manifest.fechas[fecha] || {}).info || {};
       // Sincronizar los controles con la fecha activa
       const sel = document.getElementById("selFecha");
       const inp = document.getElementById("inpFecha");
@@ -289,7 +302,9 @@
       fotosActuales.forEach((url,i)=>{
         const div = document.createElement("div");
         div.className = "foto";
-        div.innerHTML = `<img loading="lazy" src="${url}" alt="Foto ${i+1}">`;
+        const inf = infoActual[url];
+        div.innerHTML = `<img loading="lazy" src="${url}" alt="Foto ${i+1}">` +
+          (inf && inf.frase ? `<div class="pie"><b>${escapar(inf.frase)}</b><span>Clase de ${escapar(inf.nivel)}</span></div>` : "");
         div.onclick = ()=>abrirLb(i);
         grid.appendChild(div);
         // Animación de entrada escalonada
@@ -302,6 +317,9 @@
       lbIndex = i;
       document.getElementById("lb-img").src = fotosActuales[i];
       document.getElementById("lb-count").textContent = `${i+1} / ${fotosActuales.length}`;
+      const inf = infoActual[fotosActuales[i]];
+      document.getElementById("lb-texto").innerHTML = inf && inf.frase
+        ? `<b>${escapar(inf.frase)}</b><span>Clase de ${escapar(inf.nivel)} · ${fmtFecha(fechaActiva)}</span>` : "";
       document.getElementById("lb").classList.add("open");
     }
     function cerrarLb(){ document.getElementById("lb").classList.remove("open"); }

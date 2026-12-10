@@ -49,7 +49,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1a1a2e;color:#ff
     <div class="header">
         <h1>🎭 Mis Entradas</h1>
         <div class="sub">Las Elegidas — Festival Salsa Soul Studio 2026</div>
-        <div style="opacity:.65;font-size:.9em;margin-top:6px">Miércoles 16 de diciembre · Teatro del Hotel Guaraní</div>
+        <div style="opacity:.65;font-size:.9em;margin-top:6px">Miércoles 16 de diciembre · 20:30 h · Teatro Latino</div>
     </div>
     <div id="content">
         <div class="loading">Cargando tus entradas...</div>
@@ -139,7 +139,7 @@ function renderizar(data) {
         }
 
         const extraTaller = talleres ? `\n\n💃 Con esta entrada también entrás al taller de bachata del ${talleres}, 19:30 en Salsa Soul Studio` : '';
-        const shareText = encodeURIComponent(`🎭 Te comparto mi entrada #${e.entrada_numero} para Las Elegidas, el Festival Salsa Soul Studio 2026!\n📅 Miércoles 16 de diciembre\n📍 Teatro del Hotel Guaraní\n\n🎟️ Mostrá este QR en la entrada:\n${e.qr_url}${extraTaller}`);
+        const shareText = encodeURIComponent(`🎭 Te comparto mi entrada #${e.entrada_numero} para Las Elegidas, el Festival Salsa Soul Studio 2026!\n📅 Miércoles 16 de diciembre, 20:30 h\n📍 Teatro Latino\n\n🎟️ Mostrá este QR en la entrada:\n${e.qr_url}${extraTaller}`);
 
         html += `
         <div class="entrada">

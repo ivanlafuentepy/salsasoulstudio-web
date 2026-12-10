@@ -242,7 +242,6 @@
     var hoy = new Date();
     var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];
     var gs = function (n) { return n.toLocaleString('es-PY').replace(/,/g, '.') + ' Gs'; };
-    var plural = function (n, s, p) { return n === 1 ? s : p; };
 
     document.getElementById('li-precio').querySelector('span:last-child').innerHTML =
       'Entrada de <b>' + gs(e.precio) + '</b>';
@@ -256,7 +255,7 @@
         '<b>Taller de bachata</b> el ' + pendientes.join(' y ') + ', 19:30 en Salsa Soul Studio';
     }
     document.getElementById('li-menores').querySelector('span:last-child').innerHTML =
-      'Hasta <b>' + e.menores + ' ' + plural(e.menores, 'menor', 'menores') + ' de 20 años gratis</b> con cada entrada';
+      '<b>Menores de 20 años gratis</b> con cada entrada';
     if (e.cuotas) {
       var liC = document.getElementById('li-cuotas');
       liC.hidden = false;

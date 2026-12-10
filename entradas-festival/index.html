@@ -233,15 +233,13 @@
       var hoy = new Date();
       var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];
       var gs = function (n) { return n.toLocaleString('es-PY').replace(/,/g, '.') + ' Gs'; };
-      var plural = function (n, s, p) { return n === 1 ? s : p; };
 
       document.getElementById('precio').textContent = gs(e.precio);
       // El afiche trae el precio impreso: va el del mes, igual que en Dorita.
       if (e.afiche) { document.getElementById('afiche').src = e.afiche; }
       if (e.sigue) {
         document.getElementById('sube').textContent =
-          '⏰ En ' + e.mesSigue + ' pasa a ' + gs(e.sigue) +
-          ' y solo ' + e.menoresSigue + ' ' + plural(e.menoresSigue, 'menor', 'menores') + ' gratis';
+          '⏰ En ' + e.mesSigue + ' pasa a ' + gs(e.sigue);
       }
 
       // Talleres que todavía no pasaron (si ya pasaron todos, la línea desaparece)
@@ -256,7 +254,7 @@
       }
 
       document.getElementById('li-menores').querySelector('span:last-child').innerHTML =
-        'Hasta <b>' + e.menores + ' ' + plural(e.menores, 'menor', 'menores') + ' de 20 años gratis</b> con cada entrada' +
+        '<b>Menores de 20 años gratis</b> con tu entrada' +
         (pendientes.length ? ' (al taller también)' : '');
 
       if (e.cuotas) {

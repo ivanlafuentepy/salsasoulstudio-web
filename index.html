@@ -524,7 +524,6 @@
       var hoy = new Date();
       var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];
       var gs = function (n) { return n.toLocaleString('es-PY').replace(/,/g, '.') + ' Gs'; };
-      var plural = function (n, s, p) { return n === 1 ? s : p; };
       document.getElementById('precioEntrada').textContent = gs(e.precio);
       if (e.afiche) { document.getElementById('aficheFestival').src = e.afiche; }
 
@@ -532,14 +531,13 @@
       var talleres = TALLERES.filter(function (t) { return hoy <= t.fecha; })
                              .map(function (t) { return t.texto; });
       if (talleres.length) { incluye.push('💃 Taller de bachata el ' + talleres.join(' y ') + ', 19:30'); }
-      incluye.push('🧒 Hasta ' + e.menores + ' ' + plural(e.menores, 'menor', 'menores') + ' de 20 años gratis');
+      incluye.push('🧒 Menores de 20 años gratis');
       if (e.cuotas) { incluye.push('💳 Podés pagarla en 4 cuotas de 20.000 Gs'); }
       document.getElementById('incluyeEntrada').innerHTML = incluye.join('<br>');
 
       if (e.sigue) {
         document.getElementById('subeEntrada').textContent =
-          '⏰ En ' + e.mes + ' pasa a ' + gs(e.sigue) +
-          ' y solo ' + e.menoresSigue + ' ' + plural(e.menoresSigue, 'menor', 'menores') + ' gratis';
+          '⏰ En ' + e.mes + ' pasa a ' + gs(e.sigue);
       }
       var MSG = '¡Hola Dorita! 🎟️ Quiero comprar mi entrada para Las Elegidas, el festival del 16 de diciembre';
       document.getElementById('btnEntradaFestival').href =

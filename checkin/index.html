@@ -125,20 +125,6 @@ function renderChecks() {
     const d = entradaData;
     let html = '';
 
-    // "Clase 1/2" son los talleres de bachata incluidos con la entrada
-    // (18/09 y 16/10). En Airtable siguen siendo CLASE_1 y CLASE_2.
-    if (d.clase_1) {
-        html += '<span class="done">✅ Taller 1 — Registrado</span>';
-    } else {
-        html += '<button class="btn btn-green" onclick="marcar(\'clase_1\')">💃 Marcar Taller 1</button>';
-    }
-
-    if (d.clase_2) {
-        html += '<span class="done">✅ Taller 2 — Registrado</span>';
-    } else {
-        html += '<button class="btn btn-green" onclick="marcar(\'clase_2\')">🕺 Marcar Taller 2</button>';
-    }
-
     if (d.festival) {
         html += '<span class="done">✅ Festival — Registrado</span>';
     } else if (d.festival_habilitado) {
@@ -155,17 +141,6 @@ function renderChecks() {
 async function marcar(accion) {
     const nombre = document.getElementById('nombre').value.trim();
     const cell = document.getElementById('cell').value.trim();
-
-    if ((accion === 'clase_1' || accion === 'clase_2') && !nombre) {
-        alert('Ingresá el nombre del asistente');
-        document.getElementById('nombre').focus();
-        return;
-    }
-    if ((accion === 'clase_1' || accion === 'clase_2') && !cell) {
-        alert('Ingresá el celular del asistente');
-        document.getElementById('cell').focus();
-        return;
-    }
 
     // Deshabilitar botones
     document.getElementById('checks').classList.add('disabled');
@@ -198,8 +173,6 @@ async function marcar(accion) {
 function mostrarExito(accion, data) {
     document.getElementById('form-screen').classList.add('hidden');
     const textos = {
-        'clase_1': '💃 Clase 1 registrada',
-        'clase_2': '🕺 Clase 2 registrada',
         'festival': '🎭 Festival registrado',
     };
     document.getElementById('success-msg').textContent = textos[accion] || 'Registro completado';

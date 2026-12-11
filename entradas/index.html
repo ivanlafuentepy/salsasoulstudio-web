@@ -20,7 +20,6 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1a1a2e;color:#ff
 .entrada-checks{display:flex;gap:8px;flex-wrap:wrap}
 .check{padding:4px 10px;border-radius:20px;font-size:0.8em;font-weight:bold}
 .check-done{background:rgba(16,185,129,0.2);color:#10b981}
-.check-pending{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.3)}
 .check-locked{background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.15)}
 .qr-container{text-align:center;margin:15px 0;background:#fff;border-radius:12px;padding:15px}
 .qr-container img{width:200px;height:200px}
@@ -31,9 +30,6 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1a1a2e;color:#ff
 .btn-wa:hover{background:#1da851}
 .btn-download{background:#0f3460}
 .btn-download:hover{background:#1a4a8a}
-.promo{background:linear-gradient(135deg,#e94560,#0f3460);border-radius:16px;padding:20px;margin-bottom:25px;text-align:center}
-.promo h3{margin-bottom:8px;font-size:1.1em}
-.promo p{opacity:0.9;font-size:0.95em}
 .footer{text-align:center;margin-top:30px;opacity:0.4;font-size:0.85em}
 .badge-tipo{display:block;text-align:center;font-weight:bold;border-radius:10px;padding:10px;margin:0 0 14px;font-size:1em;letter-spacing:0.5px}
 .badge-cortesia{background:#fbbf24;color:#dc2626;border:2px solid #dc2626}
@@ -83,13 +79,6 @@ async function cargar() {
     }
 }
 
-// Los talleres de bachata incluidos con la entrada. Fuente de verdad:
-// agent/utils.py de Dorita (_FESTIVAL_TALLERES). Los checks CLASE_1/CLASE_2 de
-// Airtable son el check-in de cada uno.
-const TALLERES = [
-    { fecha: new Date(2026, 8, 18), texto: 'viernes 18 de septiembre' },
-    { fecha: new Date(2026, 9, 16), texto: 'viernes 16 de octubre' }
-];
 const gs = n => (n || 0).toLocaleString('es-PY').replace(/,/g, '.') + ' Gs';
 
 function renderizar(data) {
@@ -98,28 +87,17 @@ function renderizar(data) {
 
     html += `<div class="comprador">Comprador: ${data.comprador} — ${data.total} entrada${data.total > 1 ? 's' : ''}</div>`;
 
-    // Compra en cuotas sin completar: el QR sirve para el taller, no para el teatro.
+    // Compra en cuotas sin completar: el QR todavía no habilita el ingreso al teatro.
     const pendientes = data.entradas.filter(e => e.estado === 'PENDIENTE' && (e.monto || 0) > 0);
     if (pendientes.length) {
         const saldo = pendientes.reduce((t, e) => t + (e.saldo || 0), 0);
         html += `<div class="nota-cuotas">
             ⏳ <b>Te falta pagar ${gs(saldo)}</b> de tu compra en cuotas.
-            Con este QR ya entrás <b>al taller de bachata</b>; el ingreso al festival del
-            16 de diciembre se habilita cuando completás las cuotas 💛
-        </div>`;
-    }
-
-    const talleres = TALLERES.filter(t => new Date() <= t.fecha).map(t => t.texto).join(' y ');
-    if (talleres) {
-        html += `<div class="promo">
-            <h3>💃 TALLER DE BACHATA INCLUIDO</h3>
-            <p>Con tu entrada entrás al taller del ${talleres}, 19:30 en Salsa Soul Studio. Solo mostrá tu QR.</p>
+            El ingreso al festival del 16 de diciembre se habilita cuando completás las cuotas 💛
         </div>`;
     }
 
     for (const e of data.entradas) {
-        const taller1 = e.clase_1 ? '<span class="check check-done">Taller 1 ✅</span>' : '<span class="check check-pending">Taller 1</span>';
-        const taller2 = e.clase_2 ? '<span class="check check-done">Taller 2 ✅</span>' : '<span class="check check-pending">Taller 2</span>';
         const fest = e.festival ? '<span class="check check-done">Festival ✅</span>' : '<span class="check check-locked">Festival 🔒</span>';
 
         let badgeTipo;
@@ -138,14 +116,13 @@ function renderizar(data) {
             asistente = `<div class="asistente">${e.nombre_asistente} ${e.apellido_asistente || ''}</div>`;
         }
 
-        const extraTaller = talleres ? `\n\n💃 Con esta entrada también entrás al taller de bachata del ${talleres}, 19:30 en Salsa Soul Studio` : '';
-        const shareText = encodeURIComponent(`🎭 Te comparto mi entrada #${e.entrada_numero} para Las Elegidas, el Festival Salsa Soul Studio 2026!\n📅 Miércoles 16 de diciembre, 20:30 h\n📍 Teatro Latino\n\n🎟️ Mostrá este QR en la entrada:\n${e.qr_url}${extraTaller}`);
+        const shareText = encodeURIComponent(`🎭 Te comparto mi entrada #${e.entrada_numero} para Las Elegidas, el Festival Salsa Soul Studio 2026!\n📅 Miércoles 16 de diciembre, 20:30 h\n📍 Teatro Latino\n\n🎟️ Mostrá este QR en la entrada:\n${e.qr_url}`);
 
         html += `
         <div class="entrada">
             <div class="entrada-header">
                 <div class="entrada-num">Entrada #${e.entrada_numero}</div>
-                <div class="entrada-checks">${taller1}${taller2}${fest}</div>
+                <div class="entrada-checks">${fest}</div>
             </div>
             ${badgeTipo}
             ${asistente}

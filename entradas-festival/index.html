@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entradas Las Elegidas | Festival Salsa Soul Studio 2026</title>
-  <meta name="description" content="Entradas para Las Elegidas, el Festival Salsa Soul Studio 2026: miércoles 16 de diciembre a las 20:30 en el Teatro Latino. Incluye taller de bachata y menores de 20 gratis.">
+  <meta name="description" content="Entradas para Las Elegidas, el Festival Salsa Soul Studio 2026: miércoles 16 de diciembre a las 20:30 en el Teatro Latino. Menores de 20 años gratis.">
   <link rel="icon" href="/logo-dorado.png">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Entradas — Las Elegidas · Festival Salsa Soul Studio 2026">
-  <meta property="og:description" content="16 de diciembre, 20:30 h · Teatro Latino. Tu entrada incluye taller de bachata y menores de 20 gratis 💃🕺">
+  <meta property="og:description" content="16 de diciembre, 20:30 h · Teatro Latino. Menores de 20 años gratis 💃🕺">
   <meta property="og:image" content="https://salsasoulstudio.com/afiche-las-elegidas-teatro-latino.jpg">
   <meta property="og:url" content="https://salsasoulstudio.com/entradas-festival/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Entradas — Las Elegidas · Festival Salsa Soul Studio 2026">
-  <meta name="twitter:description" content="16 de diciembre, 20:30 h · Teatro Latino. Incluye taller de bachata y menores de 20 gratis 💃🕺">
+  <meta name="twitter:description" content="16 de diciembre, 20:30 h · Teatro Latino. Menores de 20 años gratis 💃🕺">
   <meta name="twitter:image" content="https://salsasoulstudio.com/afiche-las-elegidas-teatro-latino.jpg">
 
   <style>
@@ -158,7 +158,6 @@
 
       <ul class="incluye">
         <li><span class="ico">🎭</span><span>Tu lugar en <b>Las Elegidas</b>, el 16 de diciembre a las 20:30 en el Teatro Latino</span></li>
-        <li id="li-taller"><span class="ico">💃</span><span><b>Taller de bachata</b> incluido</span></li>
         <li id="li-menores"><span class="ico">🧒</span><span><b>Menores de 20 años gratis</b></span></li>
         <li id="li-cuotas" hidden><span class="ico">💳</span><span><b>Podés pagarla en cuotas</b></span></li>
       </ul>
@@ -199,7 +198,7 @@
       <ol class="pasos">
         <li>Comprás tu entrada <b>por WhatsApp o con tarjeta</b>.</li>
         <li>Te llega tu <b>QR</b> al instante, uno por entrada.</li>
-        <li>Con ese mismo QR entrás <b>al taller de bachata</b> y al festival 🎭</li>
+        <li>Con ese QR entrás <b>al festival</b> 🎭</li>
       </ol>
     </div>
 
@@ -212,7 +211,7 @@
 
   <script>
     // La oferta cambia sola con el mes. Fuente de verdad: agent/utils.py de Dorita
-    // (_FESTIVAL_ESQUEMA + _FESTIVAL_TALLERES). Si cambia allá, cambia acá.
+    // (_FESTIVAL_ESQUEMA). Si cambia allá, cambia acá.
     // Los meses de Date() van 0-indexed: 9 = octubre.
     (function () {
       var ESCALONES = [
@@ -222,11 +221,6 @@
         { hasta:new Date(2026,11,17),precio:95000, menores:1, sigue:null,   mesSigue:null,        menoresSigue:null, cuotas:false, afiche:'/afiche-las-elegidas-teatro-latino.jpg' }
       ];
 
-      var TALLERES = [
-        { fecha:new Date(2026,8,18), texto:'viernes 18 de septiembre' },
-        { fecha:new Date(2026,9,16), texto:'viernes 16 de octubre' }
-      ];
-      var HORA_TALLER = '19:30', LUGAR_TALLER = 'Salsa Soul Studio';
       var WA = '595971889475';
       var MSG = '¡Hola Dorita! 🎟️ Quiero comprar mi entrada para Las Elegidas, el festival del 16 de diciembre';
 
@@ -242,20 +236,8 @@
           '⏰ En ' + e.mesSigue + ' pasa a ' + gs(e.sigue);
       }
 
-      // Talleres que todavía no pasaron (si ya pasaron todos, la línea desaparece)
-      var pendientes = TALLERES.filter(function (t) { return hoy <= t.fecha; });
-      var liTaller = document.getElementById('li-taller');
-      if (!pendientes.length) {
-        liTaller.hidden = true;
-      } else {
-        var lista = pendientes.map(function (t) { return t.texto; }).join(' y ');
-        liTaller.querySelector('span:last-child').innerHTML =
-          '<b>Taller de bachata</b> el ' + lista + ', ' + HORA_TALLER + ' en ' + LUGAR_TALLER;
-      }
-
       document.getElementById('li-menores').querySelector('span:last-child').innerHTML =
-        '<b>Menores de 20 años gratis</b> con tu entrada' +
-        (pendientes.length ? ' (al taller también)' : '');
+        '<b>Menores de 20 años gratis</b> con tu entrada';
 
       if (e.cuotas) {
         var liC = document.getElementById('li-cuotas');

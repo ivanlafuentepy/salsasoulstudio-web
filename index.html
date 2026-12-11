@@ -517,10 +517,6 @@
         { hasta: new Date(2026, 11, 1), precio: 95000, sigue: null, mes: null, menores: 1, menoresSigue: 1, cuotas: false, afiche: '/afiche-festival-2026-11.jpg' }, // hasta el 30/11
         { hasta: new Date(2026, 11, 17), precio: 95000, sigue: null, mes: null, menores: 1, menoresSigue: null, cuotas: false, afiche: '/afiche-las-elegidas-teatro-latino.jpg' }     // hasta el festival (95.000 impreso en el afiche)
       ];
-      var TALLERES = [
-        { fecha: new Date(2026, 8, 18), texto: 'viernes 18 de septiembre' },
-        { fecha: new Date(2026, 9, 16), texto: 'viernes 16 de octubre' }
-      ];
       var hoy = new Date();
       var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];
       var gs = function (n) { return n.toLocaleString('es-PY').replace(/,/g, '.') + ' Gs'; };
@@ -528,9 +524,6 @@
       if (e.afiche) { document.getElementById('aficheFestival').src = e.afiche; }
 
       var incluye = [];
-      var talleres = TALLERES.filter(function (t) { return hoy <= t.fecha; })
-                             .map(function (t) { return t.texto; });
-      if (talleres.length) { incluye.push('💃 Taller de bachata el ' + talleres.join(' y ') + ', 19:30'); }
       incluye.push('🧒 Menores de 20 años gratis');
       if (e.cuotas) { incluye.push('💳 Podés pagarla en 4 cuotas de 20.000 Gs'); }
       document.getElementById('incluyeEntrada').innerHTML = incluye.join('<br>');

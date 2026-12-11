@@ -103,7 +103,7 @@
       <span class="ico">📲</span>
       <div>
         <h4>Es tu link, con tu nombre</h4>
-        <p>Se lo mandás a tus amigos y, cuando tocan, <strong>Dorita les vende la entrada por WhatsApp</strong>: precio, taller, menores y forma de pago. Vos no explicás nada.</p>
+        <p>Se lo mandás a tus amigos y, cuando tocan, <strong>Dorita les vende la entrada por WhatsApp</strong>: precio, menores y forma de pago. Vos no explicás nada.</p>
       </div>
     </div>
     <div class="paso">
@@ -148,7 +148,6 @@
     <ul>
       <li><span>🎭</span><span>Su lugar en <b>Las Elegidas</b>, el 16 de diciembre a las 20:30 en el Teatro Latino</span></li>
       <li id="li-precio"><span>🎟️</span><span>Entrada de <b>95.000 Gs</b></span></li>
-      <li id="li-taller" hidden><span>💃</span><span><b>Taller de bachata</b> incluido</span></li>
       <li id="li-menores"><span>🧒</span><span><b>Menores de 20 años gratis</b></span></li>
       <li id="li-cuotas" hidden><span>💳</span><span>Puede pagarla <b>en cuotas</b></span></li>
     </ul>
@@ -235,10 +234,6 @@
       { hasta: new Date(2026, 11, 1), precio: 95000,  menores: 1, cuotas: false },
       { hasta: new Date(2026, 11, 17), precio: 95000, menores: 1, cuotas: false }
     ];
-    var TALLERES = [
-      { fecha: new Date(2026, 8, 18), texto: 'viernes 18 de septiembre' },
-      { fecha: new Date(2026, 9, 16), texto: 'viernes 16 de octubre' }
-    ];
     var hoy = new Date();
     var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];
     var gs = function (n) { return n.toLocaleString('es-PY').replace(/,/g, '.') + ' Gs'; };
@@ -246,14 +241,6 @@
     document.getElementById('li-precio').querySelector('span:last-child').innerHTML =
       'Entrada de <b>' + gs(e.precio) + '</b>';
 
-    var pendientes = TALLERES.filter(function (t) { return hoy <= t.fecha; })
-                             .map(function (t) { return t.texto; });
-    if (pendientes.length) {
-      var li = document.getElementById('li-taller');
-      li.hidden = false;
-      li.querySelector('span:last-child').innerHTML =
-        '<b>Taller de bachata</b> el ' + pendientes.join(' y ') + ', 19:30 en Salsa Soul Studio';
-    }
     document.getElementById('li-menores').querySelector('span:last-child').innerHTML =
       '<b>Menores de 20 años gratis</b> con cada entrada';
     if (e.cuotas) {

@@ -477,6 +477,7 @@
         <div class="detalles">
           <strong style="color:var(--gold-light)">150.000 Gs</strong> los tres días<br>
           o <strong style="color:var(--gold-light)">60.000 Gs</strong> por día
+          <span style="display:block;margin-top:10px">🎁 <strong style="color:var(--gold-light)">De regalo con tu entrada del festival Las Elegidas</strong> (los 3 días).<br>La única condición: venir al teatro el miércoles 16/12 🎭</span>
         </div>
         <a class="btn-festival" href="https://wa.me/595971889475?text=%C2%A1Hola%20Dorita%21%20%F0%9F%92%83%20Quiero%20inscribirme%20al%20Intensivo%20de%20Bachata%20del%2021%2C%2022%20y%2023%20de%20diciembre" target="_blank" rel="noopener">💬 Quiero inscribirme por WhatsApp</a>
       </div>
@@ -544,6 +545,12 @@
       if (e.afiche) { document.getElementById('aficheFestival').src = e.afiche; }
 
       var incluye = [];
+      // El intensivo de bachata de regalo (Iván, 11/12/2026): lo mismo que dice Dorita (agent/intensivo_bachata.py).
+      // Hasta el 23/12, su último día; los menores que entran gratis no lo tienen.
+      if (new Date() < new Date(2026, 11, 24)) {
+        incluye.push('🎁 De regalo: el Intensivo de Bachata del 21, 22 y 23 de diciembre (los 3 días, vale 150.000 Gs)');
+        incluye.push('☝️ La única condición: venir al teatro el 16/12');
+      }
       incluye.push('🧒 Menores de 20 años gratis');
       if (e.cuotas) { incluye.push('💳 Podés pagarla en 4 cuotas de 20.000 Gs'); }
       document.getElementById('incluyeEntrada').innerHTML = incluye.join('<br>');

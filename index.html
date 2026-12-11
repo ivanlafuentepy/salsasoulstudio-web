@@ -463,6 +463,26 @@
     </div>
   </div>
 
+  <!-- INTENSIVO DE BACHATA — 21, 22 y 23/12/2026 (afiche y precios de Iván, 11/12/2026; los mismos datos que la nota
+       de config/horarios.yaml en el repo de Dorita). data-hasta: se baja solo el 24/12 (script del final, data-hasta). -->
+  <div class="festival-wrapper" id="intensivo" data-hasta="2026-12-23">
+    <div class="festival-inner">
+      <div class="festival-poster" onclick="openLightbox(this)">
+        <img src="/afiche-intensivo-bachata-2026-12.jpg" alt="Intensivo de Bachata — 21, 22 y 23 de diciembre de 2026 · 19:30 h Básico 1 y 2 · 20:30 h Básico 3" loading="lazy">
+      </div>
+      <div class="festival-info">
+        <span class="badge">Lunes 21, martes 22 y miércoles 23 de diciembre</span>
+        <h2>Intensivo de Bachata</h2>
+        <p class="fecha">19:30 h Básico 1 y 2 · 20:30 h Básico 3 💃🕺</p>
+        <div class="detalles">
+          <strong style="color:var(--gold-light)">150.000 Gs</strong> los tres días<br>
+          o <strong style="color:var(--gold-light)">60.000 Gs</strong> por día
+        </div>
+        <a class="btn-festival" href="https://wa.me/595971889475?text=%C2%A1Hola%20Dorita%21%20%F0%9F%92%83%20Quiero%20inscribirme%20al%20Intensivo%20de%20Bachata%20del%2021%2C%2022%20y%2023%20de%20diciembre" target="_blank" rel="noopener">💬 Quiero inscribirme por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <!-- FESTIVAL 2026 — LAS ELEGIDAS · ENTRADAS EN VENTA -->
   <div class="festival-wrapper" id="festival">
     <div class="festival-inner">
@@ -760,6 +780,19 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Todo lo que tiene fecha se baja solo (Iván, 11/12/2026, «para todo en general»): cualquier elemento con
+       data-hasta="AAAA-MM-DD" se ve hasta ese día inclusive, hora de Paraguay. Un afiche, bloque o tarjeta nueva
+       con fecha se carga ya con su data-hasta. ?hoy=AAAA-MM-DD para revisarlo. -->
+  <script>
+    (function () {
+      var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Asuncion" }).format(new Date());
+      var forzar = new URLSearchParams(location.search).get("hoy");
+      if (/^\d{4}-\d{2}-\d{2}$/.test(forzar || "")) hoy = forzar;
+      document.querySelectorAll("[data-hasta]").forEach(function (e) {
+        if (hoy > e.dataset.hasta) e.style.display = "none";
+      });
+    })();
+  </script>
   <script src="script.js?v=20261104"></script>
 
 </body>

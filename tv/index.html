@@ -157,6 +157,10 @@
     background:linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.42) 45%, transparent 100%);
   }
   #marca img{height:7.6vh; filter:drop-shadow(0 3px 12px rgba(0,0,0,.9)); opacity:.96}
+  /* Una foto de clase que Dorita ya dibujó (logo, clase, fecha y frase adentro, 14/12/2026) va sin la barra:
+     otro logo y la frase tapando la suya */
+  #marca{transition:opacity .42s ease}
+  #marca.sinMarca{opacity:0}
   #pie{
     text-align:right; font-family:var(--serif); line-height:1.35;
     text-shadow:0 2px 14px rgba(0,0,0,.95);
@@ -769,6 +773,9 @@ async function fotosDeClases(){
       fecha: f,
       fotos: (man.fechas[f].fotos || []).map(u => {
         const inf = (man.fechas[f].info || {})[u];
+        // Dibujada por Dorita (14/12/2026): la frase ya está en la foto; el título queda para los reportes
+        if(inf && inf.dibujada) return {tipo:"foto", url:u, fecha:f, dibujada:true,
+          titulo: sinEmojis(inf.frase || "") || fmtDiaFecha(f), subtitulo: fmtDiaFecha(f)};
         if(inf && inf.frase) return {tipo:"foto", url:u, fecha:f, titulo: sinEmojis(inf.frase) || fmtDiaFecha(f),
           subtitulo: "Clase de " + inf.nivel + " · " + fmtDiaFecha(f).replace(/^./, c => c.toLowerCase())};
         return {tipo:"foto", url:u, fecha:f,
@@ -1280,6 +1287,7 @@ function mostrarCapa(capa){
 // casi un segundo la pantalla muestra la foto vieja con el titulo del item nuevo.
 let _pieTimer = null;
 function pie(titulo, sub, anio){
+  document.getElementById("marca").classList.remove("sinMarca");
   const p = document.getElementById("pie");
   p.style.opacity = "0";
   clearTimeout(_pieTimer);
@@ -1557,7 +1565,8 @@ async function pintarFoto(item){
   // Los respaldos salen de la MARCA: con el nombre de Salsa clavado acá, la pantalla
   // de Mamba leía "CAMPUS MAMBA 2025 / Salsa Soul Studio" — una foto de básquet
   // firmada por la academia de baile.
-  pie(item.titulo || M.nombre, item.subtitulo || M.lema, item.anio);
+  if(item.dibujada) document.getElementById("marca").classList.add("sinMarca");
+  else pie(item.titulo || M.nombre, item.subtitulo || M.lema, item.anio);
   contarComoSalio(item, {
     ms_pintar: Math.round(performance.now() - t_inicio),
     ms_espera, ms_decode, ...tiempoDeRed(item.url),

@@ -302,9 +302,10 @@
       fotosActuales.forEach((url,i)=>{
         const div = document.createElement("div");
         div.className = "foto";
+        // Una foto que Dorita ya dibujó (logo, clase, fecha y frase adentro, 14/12/2026) no lleva el pie: saldría dos veces
         const inf = infoActual[url];
         div.innerHTML = `<img loading="lazy" src="${url}" alt="Foto ${i+1}">` +
-          (inf && inf.frase ? `<div class="pie"><b>${escapar(inf.frase)}</b><span>Clase de ${escapar(inf.nivel)}</span></div>` : "");
+          (inf && inf.frase && !inf.dibujada ? `<div class="pie"><b>${escapar(inf.frase)}</b><span>Clase de ${escapar(inf.nivel)}</span></div>` : "");
         div.onclick = ()=>abrirLb(i);
         grid.appendChild(div);
         // Animación de entrada escalonada
@@ -318,7 +319,7 @@
       document.getElementById("lb-img").src = fotosActuales[i];
       document.getElementById("lb-count").textContent = `${i+1} / ${fotosActuales.length}`;
       const inf = infoActual[fotosActuales[i]];
-      document.getElementById("lb-texto").innerHTML = inf && inf.frase
+      document.getElementById("lb-texto").innerHTML = inf && inf.frase && !inf.dibujada
         ? `<b>${escapar(inf.frase)}</b><span>Clase de ${escapar(inf.nivel)} · ${fmtFecha(fechaActiva)}</span>` : "";
       document.getElementById("lb").classList.add("open");
     }

@@ -233,7 +233,8 @@
       { hasta: new Date(2026, 9, 1),  precio: 80000,  menores: 5, cuotas: true  },
       { hasta: new Date(2026, 10, 1), precio: 90000,  menores: 3, cuotas: false },
       { hasta: new Date(2026, 11, 1), precio: 95000,  menores: 1, cuotas: false },
-      { hasta: new Date(2026, 11, 17), precio: 95000, menores: 1, cuotas: false }
+      { hasta: new Date(2026, 11, 16, 18, 0), precio: 95000, menores: 1, cuotas: false },
+      { hasta: new Date(2026, 11, 17), precio: 100000, menores: 1, cuotas: false } // desde las 18:00 del show (Iván, 16/12/2026)
     ];
     var hoy = new Date();
     var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];

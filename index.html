@@ -536,7 +536,8 @@
         { hasta: new Date(2026, 9, 1), precio: 80000, sigue: 90000, mes: 'octubre', menores: 5, menoresSigue: 3, cuotas: true },   // hasta el 30/09
         { hasta: new Date(2026, 10, 1), precio: 90000, sigue: 95000, mes: 'noviembre', menores: 3, menoresSigue: 1, cuotas: false, afiche: '/afiche-festival-2026-10.jpg' }, // hasta el 31/10
         { hasta: new Date(2026, 11, 1), precio: 95000, sigue: null, mes: null, menores: 1, menoresSigue: 1, cuotas: false, afiche: '/afiche-festival-2026-11.jpg' }, // hasta el 30/11
-        { hasta: new Date(2026, 11, 17), precio: 95000, sigue: null, mes: null, menores: 1, menoresSigue: null, cuotas: false, afiche: '/afiche-las-elegidas-teatro-latino.jpg' }     // hasta el festival (95.000 impreso en el afiche)
+        { hasta: new Date(2026, 11, 16, 18, 0), precio: 95000, sigue: null, mes: null, menores: 1, menoresSigue: null, cuotas: false, afiche: '/afiche-las-elegidas-teatro-latino.jpg' }, // hasta el 16/12 a las 18:00 (95.000 impreso en el afiche)
+        { hasta: new Date(2026, 11, 17), precio: 100000, sigue: null, mes: null, menores: 1, menoresSigue: null, cuotas: false, afiche: '/afiche-las-elegidas-teatro-latino.jpg' }    // el día del show desde las 18:00: 100.000 en todos lados (Iván, 16/12/2026)
       ];
       var hoy = new Date();
       var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];

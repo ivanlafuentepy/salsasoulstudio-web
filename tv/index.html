@@ -444,6 +444,7 @@ let CFG = {...CONFIG_DEFAULT};
 let POOL = {video:[], foto:[], afiche:[], noticia:[], fijo:[], musica:[]};
 let CURSOR = {video:0, foto:0, afiche:0, noticia:0, fijo:0};
 let COLECCIONES = [];   // festivales: cada uno con SUS videos y SUS fotos
+let EVENTO = null;      // el modo congreso (armarEvento): null los días normales
 let DIAS_CLASE = [];    // fotos de las clases, agrupadas por día
 let diaIdx = 0;   // colIdx murió con la rueda de años (anioIdx / CUR_ANIO)
 let capaActual = null;
@@ -892,6 +893,9 @@ async function cargarPlaylist(){
     ...c, videos: mezclar(c.videos), fotos: mezclar(c.fotos), curV: 0, curF: 0
   }));
   armarRuedaDeAnios(COLECCIONES);
+  // El modo congreso nunca puede tirar abajo la cartelera de todos los días.
+  try{ armarEvento(items); }
+  catch(e){ console.error("[TV] modo evento roto, sigo con el guion:", e.message); EVENTO = null; }
   DIAS_CLASE = await fotosDeClases();
 
   const total = nuevo.video.length + nuevo.foto.length + nuevo.afiche.length +
@@ -1130,8 +1134,124 @@ function* bloqueDeAnios(){
   }
 }
 
+/* ── EL MODO CONGRESO ───────────────────────────────────────────────────────────
+   Pedido de Iván (18/12/2026, Congreso Bachazouk 18-20/12): durante el congreso TODAS
+   las teles pasan solo a Paz, en este orden y de nuevo:
+       1 video del feed de Paz (el carrusel entero si el post tiene varios videos)
+       5 fotos del feed · 1 video de Paz en Salsa Soul · 10 fotos de Salsa Soul
+   Lo arma tools/tv_evento_carlos_y_paz.py (Dorita) en `_evento.json`, y tv_sync lo pone
+   en el playlist como `config.evento`. Cada bloque trae su material de una de dos
+   formas: `coleccion` (una carpeta del archivo, en orden de nombre; los videos con el
+   mismo número de 3 cifras son un carrusel) o `rutas_videos`/`rutas_fotos` (archivos
+   que YA están en el archivo, buscados por su ruta en el playlist: no se suben dos veces).
+   Vencido (`hasta`), sin material o en Mamba: EVENTO queda en null y la tele sigue con
+   su guion de siempre, sin enterarse. Los cursores sobreviven al refresco del playlist
+   (si no, cada 10 min volvería al primer video) y a la recarga de las 6 h. */
+const LS_EVENTO = "tv_evento_cursor:" + (TELE || "tv");
+
+function _rutaEnNube(url){
+  // ".../tv/fotos/2015/Festival/x.jpg" → "fotos/2015/Festival/x.jpg"
+  let d = url || "";
+  try{ d = decodeURIComponent(d); }catch(e){ /* un % suelto en el nombre: se compara crudo */ }
+  const i = d.indexOf("/tv/");
+  return i >= 0 ? d.slice(i + 4) : d;
+}
+
+function _archivoDe(it){ return _rutaEnNube(it.url).split("/").pop(); }
+
+function armarEvento(items){
+  const ev = CFG.evento;
+  if(!ev || MARCA !== "salsa" || !vigente(ev) || !Array.isArray(ev.bloques)){
+    if(EVENTO) console.log("[TV] modo evento: terminó, vuelve el guion de siempre");
+    EVENTO = null;
+    return;
+  }
+  const porRuta = new Map(items.map(it => [_rutaEnNube(it.url), it]));
+  let guardado = {};
+  try{ guardado = JSON.parse(localStorage.getItem(LS_EVENTO) || "{}"); }catch(e){}
+  const seg = ev.segundos_foto || 5;
+
+  const bloques = ev.bloques.map((b, i) => {
+    let videos = [], fotos = [];
+    const comoDelBloque = (it, sub) => ({...it, titulo: b.titulo || it.titulo,
+                                         subtitulo: sub, anio: anioDeItem(it)});
+    if(b.coleccion){
+      const delBloque = items.filter(it => it.coleccion === b.coleccion)
+        .sort((x, y) => _archivoDe(x).localeCompare(_archivoDe(y)));
+      // El año del POST va en el nombre ("012 2022-05-23 Cd8Lr 01 …"): es lo que se lee grande.
+      const anioIG = it => { const m = _archivoDe(it).match(/^\d{3} (\d{4})-/);
+                             return m ? parseInt(m[1], 10) : null; };
+      delBloque.forEach(it => {
+        const x = {...comoDelBloque(it, b.subtitulo || ""), anio: anioIG(it)};
+        if(it.tipo === "video") videos.push(x);
+        else if(it.tipo === "foto") fotos.push({...x, segundos: seg});
+      });
+    }else{
+      const sub = it => [it.coleccion, it.fecha, it.lugar].filter(Boolean).join(" · ");
+      (b.rutas_videos || []).forEach(r => { const it = porRuta.get(r);
+        if(it && it.tipo === "video") videos.push(comoDelBloque(it, sub(it))); });
+      (b.rutas_fotos || []).forEach(r => { const it = porRuta.get(r);
+        if(it && it.tipo === "foto") fotos.push({...comoDelBloque(it, sub(it)), segundos: seg}); });
+    }
+    // Turnos de video: un carrusel (mismo número de 3 cifras) es UN turno.
+    const turnos = [];
+    if(b.carrusel){
+      const porPost = new Map();
+      videos.forEach(v => { const k = _archivoDe(v).slice(0, 3);
+        if(!porPost.has(k)) porPost.set(k, []); porPost.get(k).push(v); });
+      turnos.push(...porPost.values());
+    }else videos.forEach(v => turnos.push([v]));
+
+    // Seguir donde iba: del EVENTO en memoria (refresco del playlist) o del guardado
+    // (recarga de la página). Si es la primera vez, cada tele arranca en otro punto.
+    const previo = EVENTO && EVENTO.bloques[i];
+    const g = guardado[i] || {};
+    const arranque = n => n ? ((T ? T.turno : 0) * Math.floor(n / 4)) % n : 0;
+    // Sin `??`: el navegador de las teles puede ser viejo y en esta página no se usa.
+    const num = (x, def) => (typeof x === "number" ? x : def);
+    return {titulo: b.titulo, nVideos: num(b.videos, 1), nFotos: num(b.fotos, 5), turnos, fotos,
+            curV: previo ? previo.curV : num(g.curV, arranque(turnos.length)),
+            curF: previo ? previo.curF : num(g.curF, arranque(fotos.length))};
+  }).filter(b => b.turnos.length || b.fotos.length);
+
+  EVENTO = bloques.length ? {nombre: ev.nombre || "", bloques} : null;
+  if(EVENTO){
+    console.log("[TV] 🎬 MODO EVENTO: " + EVENTO.nombre);
+    EVENTO.bloques.forEach(b => console.log("[TV]   " + b.titulo + ": " + b.turnos.length +
+      " turnos de video · " + b.fotos.length + " fotos"));
+  }
+}
+
+function _guardarCursorEvento(){
+  if(!EVENTO) return;
+  try{ localStorage.setItem(LS_EVENTO, JSON.stringify(
+         EVENTO.bloques.map(b => ({curV: b.curV, curF: b.curF})))); }catch(e){}
+}
+
+function* vueltaEvento(){
+  for(const b of EVENTO.bloques){
+    for(let i = 0; i < b.nVideos && b.turnos.length; i++){
+      const turno = b.turnos[b.curV++ % b.turnos.length];
+      _guardarCursorEvento();
+      for(const v of turno) yield {...v};
+    }
+    for(let i = 0; i < b.nFotos && b.fotos.length; i++){
+      const f = b.fotos[b.curF++ % b.fotos.length];
+      _guardarCursorEvento();
+      yield {...f};
+    }
+  }
+}
+
 function* guion(){
   while(true){
+    // El modo congreso manda mientras esté vigente; se mira en CADA vuelta, así que
+    // cuando el playlist lo trae (o lo saca) la tele cambia sola al terminar la vuelta.
+    if(EVENTO){
+      let delEvento = false;
+      for(const item of vueltaEvento()){ delEvento = true; yield item; }
+      if(delEvento) continue;
+    }
     let emitio = false;
     for(const item of unaVuelta()){ emitio = true; yield item; }
     if(emitio) continue;

@@ -43,6 +43,20 @@
     background:radial-gradient(ellipse at 50% 40%, #241d10 0%, #12100b 55%, var(--black) 100%);
   }
 
+  /* Modo congreso (18/12/2026, Carlos y Paz): en los costados de un video vertical, Salsa
+     Soul a la izquierda y Bachazouk a la derecha, cada uno centrado en su costado, al
+     TRIPLE del logo de la barra (7.6vh → 22.8vh). Son imágenes quietas: no le cargan
+     trabajo a la tele. `--av` es el ancho real del video, lo pone pintarVideo. Mientras
+     están, el logo chico de la barra se esconde (si no, quedan dos de Salsa Soul). */
+  .capa .costado{position:absolute;top:0;bottom:0;width:calc((100% - var(--av,56.25vh))/2);
+    display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .capa .costado.izq{left:0}
+  .capa .costado.der{right:0}
+  .capa .costado img{height:22.8vh;max-width:86%;object-fit:contain;
+    filter:drop-shadow(0 4px 18px rgba(0,0,0,.9))}
+  #marca .logoMarca{transition:opacity .42s ease}
+  #marca.conCostados .logoMarca{opacity:0}
+
   /* Video de ARCHIVO (el saludo de Eddie Torres son 320x240, hay varios de 640x352):
      estirarlo a pantalla completa en un panel de 65" lo convierte en una mancha y le
      pide a la TV un upscale enorme. Va centrado a una altura razonable, sobre el mismo
@@ -1407,7 +1421,7 @@ function mostrarCapa(capa){
 // casi un segundo la pantalla muestra la foto vieja con el titulo del item nuevo.
 let _pieTimer = null;
 function pie(titulo, sub, anio){
-  document.getElementById("marca").classList.remove("sinMarca");
+  document.getElementById("marca").classList.remove("sinMarca", "conCostados");
   const p = document.getElementById("pie");
   p.style.opacity = "0";
   clearTimeout(_pieTimer);
@@ -1541,11 +1555,24 @@ async function pintarVideo(item){
   // celular y también el CUADRADO de Instagram, al que el recorte le comía el 44%.
   // Vertical gana: un 608x1080 ya se muestra entero y no hay nada que corregirle.
   // Si es horizontal pero de poca altura (320x240, 640x352), tampoco se estira.
-  if(v.videoWidth / v.videoHeight < 1.5) capa.classList.add("vertical");
+  const aspecto = v.videoWidth / v.videoHeight;
+  if(aspecto < 1.5) capa.classList.add("vertical");
   else if(v.videoHeight < 480) capa.classList.add("chico");
+  // Modo congreso: logos a los costados del vertical (ver `.capa .costado`).
+  const costados = !!EVENTO && aspecto < 1.5;
+  if(costados){
+    capa.style.setProperty("--av", Math.min(aspecto * 100, 100 * innerWidth / innerHeight).toFixed(2) + "vh");
+    for(const [lado, src, alt] of [["izq", MARCAS.salsa.logo, "Salsa Soul Studio"],
+                                   ["der", "/tv/logo-bachazouk.png", "Bachazouk"]]){
+      const c = document.createElement("div"); c.className = "costado " + lado;
+      const img = document.createElement("img"); img.src = src; img.alt = alt;
+      c.appendChild(img); capa.appendChild(c);
+    }
+  }
 
   mostrarCapa(capa);
   pie(item.titulo || M.nombre, item.subtitulo || M.lema, item.anio);
+  if(costados) document.getElementById("marca").classList.add("conCostados");
 
   try{
     await v.play();

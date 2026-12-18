@@ -1187,8 +1187,11 @@ function armarEvento(items){
 
   const bloques = ev.bloques.map((b, i) => {
     let videos = [], fotos = [];
+    // `bachazouk: false` (Iván, 18/12/2026): los videos de Paz en Salsa Soul van sin el
+    // logo de Bachazouk en el costado; queda solo el de Salsa Soul.
     const comoDelBloque = (it, sub) => ({...it, titulo: b.titulo || it.titulo,
-                                         subtitulo: sub, anio: anioDeItem(it)});
+                                         subtitulo: sub, anio: anioDeItem(it),
+                                         sinBachazouk: b.bachazouk === false});
     if(b.coleccion){
       const delBloque = items.filter(it => it.coleccion === b.coleccion)
         .sort((x, y) => _archivoDe(x).localeCompare(_archivoDe(y)));
@@ -1206,8 +1209,14 @@ function armarEvento(items){
       });
     }else{
       const sub = it => [it.coleccion, it.fecha, it.lugar].filter(Boolean).join(" · ");
+      // `con_fondo`: el vertical del archivo tiene una COPIA con el fondo desenfocado quemado
+      // (solo para el evento, vence con él). Pasa la copia, con el texto y el año del original.
       (b.rutas_videos || []).forEach(r => { const it = porRuta.get(r);
-        if(it && it.tipo === "video") videos.push(comoDelBloque(it, sub(it))); });
+        if(!it || it.tipo !== "video") return;
+        const cf = b.con_fondo && b.con_fondo[r], copia = cf && porRuta.get(cf.copia);
+        if(copia && copia.tipo === "video" && typeof cf.forma === "number" && cf.forma > 0){
+          videos.push({...comoDelBloque(it, sub(it)), url: copia.url, fondo: cf.forma});
+        }else videos.push(comoDelBloque(it, sub(it))); });
       (b.rutas_fotos || []).forEach(r => { const it = porRuta.get(r);
         if(it && it.tipo === "foto") fotos.push({...comoDelBloque(it, sub(it)), segundos: seg}); });
     }
@@ -1568,8 +1577,9 @@ async function pintarVideo(item){
   const costados = !!EVENTO && formaReel < 1.5;
   if(costados){
     capa.style.setProperty("--av", Math.min(formaReel * 100, 100 * innerWidth / innerHeight).toFixed(2) + "vh");
-    for(const [lado, src, alt] of [["izq", MARCAS.salsa.logo, "Salsa Soul Studio"],
-                                   ["der", "/tv/logo-bachazouk.png", "Bachazouk"]]){
+    const logos = [["izq", MARCAS.salsa.logo, "Salsa Soul Studio"]];
+    if(!item.sinBachazouk) logos.push(["der", "/tv/logo-bachazouk.png", "Bachazouk"]);
+    for(const [lado, src, alt] of logos){
       const c = document.createElement("div"); c.className = "costado " + lado;
       const img = document.createElement("img"); img.src = src; img.alt = alt;
       c.appendChild(img); capa.appendChild(c);

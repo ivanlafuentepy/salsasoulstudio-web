@@ -1197,6 +1197,10 @@ function armarEvento(items){
                              return m ? parseInt(m[1], 10) : null; };
       delBloque.forEach(it => {
         const x = {...comoDelBloque(it, b.subtitulo || ""), anio: anioIG(it)};
+        // Vertical con el fondo desenfocado QUEMADO: el archivo es 16:9, la forma del reel
+        // la dice `fondo` (ancho/alto) y con eso pintarVideo pone los logos a los costados.
+        const f = b.fondo && b.fondo[_archivoDe(it)];
+        if(typeof f === "number" && f > 0) x.fondo = f;
         if(it.tipo === "video") videos.push(x);
         else if(it.tipo === "foto") fotos.push({...x, segundos: seg});
       });
@@ -1558,10 +1562,12 @@ async function pintarVideo(item){
   const aspecto = v.videoWidth / v.videoHeight;
   if(aspecto < 1.5) capa.classList.add("vertical");
   else if(v.videoHeight < 480) capa.classList.add("chico");
-  // Modo congreso: logos a los costados del vertical (ver `.capa .costado`).
-  const costados = !!EVENTO && aspecto < 1.5;
+  // Modo congreso: logos a los costados del vertical (ver `.capa .costado`). Si el fondo
+  // desenfocado ya viene en el archivo (`item.fondo`), manda la forma del reel, no la del archivo.
+  const formaReel = item.fondo || aspecto;
+  const costados = !!EVENTO && formaReel < 1.5;
   if(costados){
-    capa.style.setProperty("--av", Math.min(aspecto * 100, 100 * innerWidth / innerHeight).toFixed(2) + "vh");
+    capa.style.setProperty("--av", Math.min(formaReel * 100, 100 * innerWidth / innerHeight).toFixed(2) + "vh");
     for(const [lado, src, alt] of [["izq", MARCAS.salsa.logo, "Salsa Soul Studio"],
                                    ["der", "/tv/logo-bachazouk.png", "Bachazouk"]]){
       const c = document.createElement("div"); c.className = "costado " + lado;

@@ -47,9 +47,12 @@
      Soul a la izquierda y Bachazouk a la derecha, cada uno centrado en su costado, al
      TRIPLE del logo de la barra (7.6vh → 22.8vh). Son imágenes quietas: no le cargan
      trabajo a la tele. `--av` es el ancho real del video, lo pone pintarVideo. Mientras
-     están, el logo chico de la barra se esconde (si no, quedan dos de Salsa Soul). */
+     están, el logo chico de la barra se esconde (si no, quedan dos de Salsa Soul).
+     Más abajo y del mismo tamaño (Iván, 18/12/2026): el logo termina al 82% del alto,
+     justo arriba del año y el título del pie, que arrancan cerca del 85%. */
   .capa .costado{position:absolute;top:0;bottom:0;width:calc((100% - var(--av,56.25vh))/2);
-    display:flex;align-items:center;justify-content:center;pointer-events:none}
+    display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
+    padding-bottom:18vh;box-sizing:border-box}
   .capa .costado.izq{left:0}
   .capa .costado.der{right:0}
   .capa .costado img{height:22.8vh;max-width:86%;object-fit:contain;

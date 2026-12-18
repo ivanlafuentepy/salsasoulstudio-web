@@ -53,6 +53,13 @@
   .capa .costado{position:absolute;top:0;bottom:0;width:calc((100% - var(--av,56.25vh))/2);
     display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
     padding-bottom:18vh;box-sizing:border-box}
+  /* En los videos de Paz en Salsa Soul (solo el logo de Salsa Soul, sin Bachazouk) el logo
+     va al RAS de la leyenda: termina donde termina la fecha, a los 2.6vh del `padding` de
+     #marca (Iván, 18/12/2026). Los del feed siguen arriba: ahí Bachazouk pisaría la leyenda. */
+  .capa.soloSalsa .costado{padding-bottom:2.6vh}
+  /* En un costado angosto (video 4:3) el logo se achica por el ancho: pegado al piso de su
+     caja, no centrado, para que igual quede al ras. */
+  .capa.soloSalsa .costado img{object-position:center bottom}
   .capa .costado.izq{left:0}
   .capa .costado.der{right:0}
   .capa .costado img{height:22.8vh;max-width:86%;object-fit:contain;
@@ -1582,6 +1589,7 @@ async function pintarVideo(item){
     capa.style.setProperty("--av", Math.min(formaReel * 100, 100 * innerWidth / innerHeight).toFixed(2) + "vh");
     const logos = [["izq", MARCAS.salsa.logo, "Salsa Soul Studio"]];
     if(!item.sinBachazouk) logos.push(["der", "/tv/logo-bachazouk.png", "Bachazouk"]);
+    else capa.classList.add("soloSalsa");
     for(const [lado, src, alt] of logos){
       const c = document.createElement("div"); c.className = "costado " + lado;
       const img = document.createElement("img"); img.src = src; img.alt = alt;

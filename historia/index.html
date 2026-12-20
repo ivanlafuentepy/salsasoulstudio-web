@@ -217,6 +217,10 @@
   </div>
 
   <div id="vista-colecciones" hidden>
+    <div id="grupo-cabeza" hidden>
+      <div class="volver" id="volver-grupo">← Volver a las colecciones</div>
+      <div class="titulo-col"><h2 id="grupo-nombre"></h2><span id="grupo-sub"></span></div>
+    </div>
     <div class="cols" id="cols"></div>
   </div>
 
@@ -276,13 +280,66 @@ function escapar(s){
 
 /* ── Portada ─────────────────────────────────────────────────────────────── */
 
+/* Un festival partido en carpetas (una por número: "Festival X · 01 Mala") llega como
+   varias colecciones que comparten lo de antes del " · ". En la portada es UNA tarjeta, y
+   al abrirla se ve una tarjeta por número. (Las Elegidas, 20/12/2026.) */
+const SEP = " · ";
+let grupoActual = null;   // nombre del festival abierto, o null en la portada
+
+const visiblesDe = () => COLECCIONES.filter(c => c.fotos + c.videos > c.sin_clasificar);
+const grupoDe = nombre => nombre.includes(SEP) ? nombre.split(SEP)[0] : null;
+// El mismo slug que arma tv_sync._slug, para que el link al festival sea parejo.
+const aSlug = t => t.normalize("NFKD").replace(/[^\x00-\x7F]/g, "").toLowerCase()
+                    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+function agrupar(lista){
+  const grupos = new Map(), salida = [];
+  lista.forEach(c => {
+    const g = grupoDe(c.nombre);
+    if(!g){ salida.push(c); return; }
+    if(!grupos.has(g)){
+      const t = {nombre: g, grupo: g, anio: c.anio, fotos: 0, videos: 0, partes: 0};
+      grupos.set(g, t);
+      salida.push(t);
+    }
+    const t = grupos.get(g);
+    t.fotos += c.fotos; t.videos += c.videos; t.partes++;
+    // La portada es la del número 01, no la de los camarines (00).
+    if(!t.portada || c.nombre.startsWith(g + SEP + "01")){
+      t.portada = c.portada; t.portada_tipo = c.portada_tipo; t.poster = c.poster;
+    }
+  });
+  return salida;
+}
+
+function abrirGrupo(g){
+  grupoActual = g;
+  pintarColecciones();
+  $("vista-relato").hidden = true;
+  $("vista-adentro").hidden = true;
+  $("vista-colecciones").hidden = false;
+  location.hash = aSlug(g);
+  window.scrollTo({top: 0});
+}
+
 function pintarColecciones(){
   const cont = $("cols");
   cont.innerHTML = "";
   // Lo que está sin clasificar no se le muestra al visitante: es material en
   // revisión, no una colección. Sale de la tele y también de acá.
-  const visibles = COLECCIONES.filter(c => c.fotos + c.videos > c.sin_clasificar);
-  visibles.forEach(c => {
+  const visibles = visiblesDe();
+  const tarjetas = grupoActual
+    ? visibles.filter(c => grupoDe(c.nombre) === grupoActual)
+              .map(c => ({...c, nombre: c.nombre.slice((grupoActual + SEP).length).replace(/^(00|22) /, ""),
+                          anio: null}))
+    : agrupar(visibles);
+  $("grupo-cabeza").hidden = !grupoActual;
+  if(grupoActual){
+    $("grupo-nombre").textContent = grupoActual;
+    $("grupo-sub").textContent = tarjetas.reduce((s,c) => s + c.fotos, 0).toLocaleString("es") +
+      " fotos · elegí el número";
+  }
+  tarjetas.forEach(c => {
     const d = document.createElement("div");
     d.className = "col";
     const cuantos = [c.fotos ? c.fotos + (c.fotos === 1 ? " foto" : " fotos") : "",
@@ -298,7 +355,7 @@ function pintarColecciones(){
     d.innerHTML = port +
       '<div class="cap"><h2>' + escapar(c.nombre) + "</h2><span>" +
       (c.anio ? c.anio + " · " : "") + cuantos + "</span></div>";
-    d.onclick = () => abrirColeccion(c.slug);
+    d.onclick = () => c.grupo ? abrirGrupo(c.grupo) : abrirColeccion(c.slug);
     cont.appendChild(d);
   });
   const tf = visibles.reduce((s,c) => s + c.fotos, 0);
@@ -322,7 +379,10 @@ async function abrirColeccion(slug){
     items.sort((a,b) => (a.tipo === b.tipo ? 0 : a.tipo === "video" ? -1 : 1));
     actual = {nombre: d.coleccion || c.nombre, items};
     mostrados = 0;
+    const g = grupoDe(actual.nombre);      // un número de un festival: «Volver» va al festival
+    if(g !== grupoActual){ grupoActual = g; pintarColecciones(); }
     $("col-nombre").textContent = actual.nombre;
+    $("volver").textContent = g ? "← Volver al festival" : "← Volver a las colecciones";
     const nf = items.filter(i => i.tipo === "foto").length;
     const nv = items.length - nf;
     $("col-sub").textContent = [nf ? nf + " fotos" : "", nv ? nv + " videos" : ""]
@@ -384,12 +444,19 @@ window.addEventListener("scroll", () => {
   if(window.innerHeight + window.scrollY > document.body.offsetHeight - 600) mas();
 });
 
+$("volver-grupo").onclick = () => {
+  grupoActual = null;
+  pintarColecciones();
+  history.replaceState(null, "", location.pathname);
+  window.scrollTo({top: 0});
+};
+
 $("volver").onclick = () => {
   $("vista-adentro").hidden = true;
   $("vista-colecciones").hidden = false;
   $("vista-relato").hidden = true;
   actual = null;
-  history.replaceState(null, "", location.pathname);
+  history.replaceState(null, "", grupoActual ? "#" + aSlug(grupoActual) : location.pathname);
   $("bajada").textContent = $("bajada").dataset.orig || $("bajada").textContent;
   window.scrollTo({top: 0});
 };
@@ -490,6 +557,7 @@ document.querySelectorAll("#tabs .tab").forEach(b => {
     $("vista-relato").hidden = !relato;
     $("vista-colecciones").hidden = relato;
     $("vista-adentro").hidden = true;      // si venía de adentro de una colección
+    if(grupoActual){ grupoActual = null; pintarColecciones(); }
     history.replaceState(null, "", location.pathname);
     window.scrollTo({top: 0});
   };
@@ -515,7 +583,9 @@ $("banner-archivo").onclick = () =>
     }else if(slug){
       // Un link directo a una colección entra por el archivo, no por el relato.
       document.querySelector('#tabs .tab[data-vista="archivo"]').click();
-      abrirColeccion(slug);
+      // /historia/#festival-… abre el festival entero, con una tarjeta por número.
+      const g = agrupar(visiblesDe()).find(c => c.grupo && aSlug(c.grupo) === slug);
+      if(g) abrirGrupo(g.grupo); else abrirColeccion(slug);
     }
   }catch(e){
     $("estado").textContent = "no pude cargar el archivo — probá de nuevo en un rato";

@@ -269,10 +269,13 @@
 
 const R2 = "https://pub-1fc0fb1ac8244995981fc724066bf71c.r2.dev";
 
-/* Modo liviano para la Smart TV: /tv?liviano=1 — apaga el desenfoque de fondo y
-   el movimiento de las fotos, que es lo que hace sufrir a una GPU de TV en 4K. */
+/* Modo liviano: apaga el desenfoque de fondo y el movimiento de las fotos, que es lo que
+   hace sufrir a una GPU de TV. Desde el 21/12/2026 es lo normal en todas las teles: con el
+   desenfoque y el zoom, en el fundido la tele dibujaba cuatro capas a la vez y la entrada y la
+   cantina perdían la placa gráfica («context lost») y quedaban clavadas. /tv?completo=1 vuelve
+   a los efectos. */
 const PARAMS = new URLSearchParams(location.search);
-const LIVIANO = PARAMS.has("liviano");
+const LIVIANO = PARAMS.has("liviano") || !PARAMS.has("completo");
 if(LIVIANO) document.body.classList.add("liviano");
 
 /* LA MARCA: /tv?marca=mamba — Salsa Soul y Mamba Basket comparten el local y las

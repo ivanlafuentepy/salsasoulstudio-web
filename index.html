@@ -392,7 +392,7 @@
           <img data-afiche="horario_diciembre" src="afiches-horarios/horario_diciembre__negro.jpg" alt="Horarios especiales de salsa, diciembre 2026: lunes 7 y 14, sábados 5 y 12" loading="lazy">
         </div>
         <div class="afiche-card semana-regular" onclick="openLightbox(this)">
-          <img data-afiche="horario_semana" src="afiches-horarios/horario_semana__negro.jpg?v=2027c" alt="Horarios 2027 de toda la semana: Básico 1, 2 y 3, Intermedio 1, 2 y 3 y Ladies" loading="lazy">
+          <img data-afiche="horario_semana" src="afiches-horarios/horario_semana__negro.jpg?v=2027d" alt="Horarios 2027 de toda la semana: Básico 1, 2 y 3, Intermedio 1, 2 y 3 y Ladies" loading="lazy">
         </div>
         <div class="afiche-card semana-regular" onclick="openLightbox(this)">
           <img data-afiche="horario_p1" src="afiches-horarios/horario_p1__negro.jpg" alt="Horarios de principiantes, Básico 1" loading="lazy">
@@ -418,7 +418,7 @@
       var dias = Math.round((Date.parse(hoy) - Date.parse("2026-11-30")) / 86400000);
       var tema = ["negro", "azul", "naranja", "blanco"][((dias % 4) + 4) % 4];
       document.querySelectorAll("img[data-afiche]").forEach(function (i) {
-        i.src = "afiches-horarios/" + i.dataset.afiche + "__" + tema + ".jpg?v=2027c";
+        i.src = "afiches-horarios/" + i.dataset.afiche + "__" + tema + ".jpg?v=2027d";
       });
     })();
   </script>

@@ -3,288 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Entradas Las Elegidas | Festival Salsa Soul Studio 2026</title>
-  <meta name="description" content="Entradas para Las Elegidas, el Festival Salsa Soul Studio 2026: miércoles 16 de diciembre a las 20:30 en el Teatro Latino. Menores de 20 años gratis.">
+  <title>Las Elegidas ya se presentó | Salsa Soul Studio</title>
+  <!-- Entradas del festival Las Elegidas.
+       Cerrada el 28/12/2026 (Iván): el festival fue el 16/12. La página completa está en git (d563fde). -->
+  <meta name="robots" content="noindex">
   <link rel="icon" href="/logo-dorado.png">
-
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Entradas — Las Elegidas · Festival Salsa Soul Studio 2026">
-  <meta property="og:description" content="16 de diciembre, 20:30 h · Teatro Latino. Menores de 20 años gratis 💃🕺">
-  <meta property="og:image" content="https://salsasoulstudio.com/afiche-las-elegidas-teatro-latino.jpg">
-  <meta property="og:url" content="https://salsasoulstudio.com/entradas-festival/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Entradas — Las Elegidas · Festival Salsa Soul Studio 2026">
-  <meta name="twitter:description" content="16 de diciembre, 20:30 h · Teatro Latino. Menores de 20 años gratis 💃🕺">
-  <meta name="twitter:image" content="https://salsasoulstudio.com/afiche-las-elegidas-teatro-latino.jpg">
-
+  <meta property="og:title" content="Las Elegidas · Festival Salsa Soul Studio 2026">
+  <meta property="og:description" content="El festival ya se presentó. Las entradas ya no están a la venta.">
+  <meta property="og:image" content="https://salsasoulstudio.com/og-home.jpg">
   <style>
-    :root{
-      --gold:#c9a84c; --gold-light:#e8c96a; --gold-dark:#8a6820;
-      --black:#0a0a0a; --dark:#111; --dark2:#1a1a1a; --wa:#25d366;
-    }
     *{margin:0;padding:0;box-sizing:border-box}
     body{
-      font-family:'Georgia',serif; background:var(--black); color:#fff;
-      min-height:100vh; -webkit-tap-highlight-color:transparent; padding-bottom:44px;
-      background-image:radial-gradient(ellipse at top,rgba(201,168,76,.08),transparent 55%);
+      font-family:'Georgia',serif;background:#0a0a0a;color:#fff;min-height:100vh;
+      display:flex;align-items:center;justify-content:center;padding:32px 20px;text-align:center;
+      background-image:radial-gradient(ellipse at top,rgba(201,168,76,.10),transparent 55%);
     }
-    .wrap{max-width:620px;margin:0 auto;padding:0 18px}
-
-    .nav{
-      display:flex;align-items:center;gap:12px;padding:14px 18px;
-      border-bottom:1px solid rgba(201,168,76,.18);
+    main{max-width:480px}
+    img{height:90px;margin-bottom:26px}
+    h1{font-size:1.8rem;line-height:1.25;color:#e8c96a;margin-bottom:16px}
+    p{color:#ccc;font-size:1.05rem;line-height:1.65;margin-bottom:14px}
+    a.btn{
+      display:block;text-decoration:none;font-weight:bold;font-size:1.02rem;padding:16px;border-radius:12px;margin-top:14px;
     }
-    .nav img{height:36px}
-    .nav .back{margin-left:auto;font-size:.85rem;color:var(--gold-light);opacity:.9;text-decoration:none}
-
-    header{text-align:center;padding:24px 0 6px}
-    .badge{
-      display:inline-block;background:linear-gradient(135deg,#8b0000,#cc3333);color:#fff;
-      font-size:.7rem;text-transform:uppercase;letter-spacing:2px;padding:5px 14px;
-      border-radius:3px;margin-bottom:14px;
-    }
-    h1{
-      font-size:2rem;letter-spacing:1px;margin:0 0 8px;text-transform:uppercase;
-      background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
-      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    }
-    .sub{color:#bbb;font-size:1.02rem;line-height:1.6}
-    .sub strong{color:var(--gold-light);font-weight:normal}
-
-    .afiche{
-      width:100%;border-radius:14px;margin:20px 0 24px;
-      border:1px solid rgba(201,168,76,.32);display:block;
-    }
-
-    .precio-card{
-      background:var(--dark);border:1px solid rgba(201,168,76,.32);border-radius:16px;
-      padding:22px 20px;margin-bottom:18px;text-align:center;
-    }
-    .precio-card .etiqueta{color:#999;font-size:.86rem;letter-spacing:1px;text-transform:uppercase}
-    .precio-card .monto{
-      font-size:2.6rem;color:var(--gold);margin:6px 0 4px;letter-spacing:1px;line-height:1.1;
-    }
-    .precio-card .sube{color:#e8a04c;font-size:.92rem;margin-top:10px}
-
-    .incluye{list-style:none;text-align:left;margin:18px 0 0;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
-    .incluye li{padding:9px 0;font-size:1rem;line-height:1.5;color:#ddd;display:flex;gap:10px}
-    .incluye li b{color:var(--gold-light);font-weight:normal}
-    .incluye li .ico{flex:0 0 22px}
-
-    .cta{
-      display:block;text-align:center;text-decoration:none;font-size:1.06rem;
-      padding:16px;border-radius:12px;margin-bottom:12px;font-weight:bold;
-    }
-    .cta-wa{background:var(--wa);color:#062d16}
-    .cta-wa:hover{background:#1da851}
-    .cta-nota{color:#8d8d8d;font-size:.85rem;text-align:center;margin:0 0 26px;line-height:1.5}
-
-    .card{
-      background:var(--dark);border:1px solid rgba(255,255,255,.09);border-radius:14px;
-      padding:20px 18px;margin-bottom:18px;
-    }
-    .card h2{font-size:1.1rem;color:var(--gold-light);margin-bottom:6px;letter-spacing:.5px}
-    .card p.ayuda{color:#999;font-size:.87rem;line-height:1.55;margin-bottom:14px}
-
-    .fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-    select{
-      flex:0 0 auto;padding:13px;border-radius:9px;font-size:1rem;font-family:inherit;
-      background:var(--dark2);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;
-    }
-    select:focus{outline:none;border-color:var(--gold)}
-    .btn-pago{
-      flex:1;min-width:170px;text-align:center;text-decoration:none;padding:14px 12px;
-      border-radius:9px;font-size:1rem;font-weight:bold;
-      background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));color:#0a0a0a;
-    }
-
-    .aviso-tarjeta{
-      margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.88rem;line-height:1.6;
-      background:rgba(232,160,76,.10);border:1px solid rgba(232,160,76,.4);color:#e6c79a;
-    }
-    .aviso-tarjeta b{color:#fff;font-weight:normal}
-    .aviso-tarjeta a{
-      display:block;margin-top:10px;text-align:center;text-decoration:none;font-weight:bold;
-      background:var(--wa);color:#062d16;padding:12px;border-radius:9px;
-    }
-    .aviso-menores{background:rgba(124,159,214,.10);border-color:rgba(124,159,214,.4);color:#c3d5ef}
-
-    .pasos{counter-reset:paso;list-style:none}
-    .pasos li{
-      counter-increment:paso;position:relative;padding:0 0 16px 44px;
-      color:#ccc;font-size:.97rem;line-height:1.6;
-    }
-    .pasos li::before{
-      content:counter(paso);position:absolute;left:0;top:-2px;width:30px;height:30px;
-      border-radius:50%;background:rgba(201,168,76,.14);border:1px solid var(--gold-dark);
-      color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:.95rem;
-    }
-    .pasos li b{color:#fff;font-weight:normal}
-
-    footer{text-align:center;color:#5c5c5c;font-size:.85rem;margin-top:30px;line-height:1.7}
-    footer a{color:var(--gold-dark);text-decoration:none}
-
-    @media(max-width:520px){
-      h1{font-size:1.6rem}
-      .precio-card .monto{font-size:2.15rem}
-      .btn-pago{min-width:140px}
-    }
+    .wa{background:#25d366;color:#062d16;margin-top:26px!important}
+    .ini{border:1px solid #c9a84c;color:#e8c96a}
   </style>
 </head>
 <body>
-
-  <nav class="nav">
+  <main>
     <a href="/"><img src="/logo-dorado.png" alt="Salsa Soul Studio"></a>
-    <a href="/" class="back">← Volver al inicio</a>
-  </nav>
-
-  <div class="wrap">
-    <header>
-      <span class="badge">Miércoles 16 de diciembre</span>
-      <h1>Las Elegidas</h1>
-      <p class="sub">
-        Festival Salsa Soul Studio 2026<br>
-        <strong>Teatro Latino</strong> · 20:30 h 🎭
-      </p>
-    </header>
-
-    <img class="afiche" id="afiche" src="/afiche-las-elegidas-teatro-latino.jpg"
-         alt="Las Elegidas — Festival Salsa Soul Studio 2026 · Entradas en venta" loading="lazy">
-
-    <div class="precio-card">
-      <div class="etiqueta">Entrada general</div>
-      <div class="monto" id="precio">95.000 Gs</div>
-      <div class="sube" id="sube"></div>
-
-      <ul class="incluye">
-        <li><span class="ico">🎭</span><span>Tu lugar en <b>Las Elegidas</b>, el 16 de diciembre a las 20:30 en el Teatro Latino</span></li>
-        <li><span class="ico">🎁</span><span><b>De regalo: el Intensivo de Bachata</b> del 21, 22 y 23 de diciembre (los 3 días, vale 150.000 Gs). Para usarlo, traé el QR de tu entrada a la academia</span></li>
-        <li id="li-menores"><span class="ico">🧒</span><span><b>Menores de 20 años gratis</b></span></li>
-        <li id="li-cuotas" hidden><span class="ico">💳</span><span><b>Podés pagarla en cuotas</b></span></li>
-      </ul>
-    </div>
-
-    <a class="cta cta-wa" id="btnWhatsApp" href="#" target="_blank" rel="noopener">🎟️ Comprar por WhatsApp</a>
-    <p class="cta-nota">Te atiende Dorita al instante 💛 Por acá anotás a los menores que llevás<span id="nota-cuotas"></span>.</p>
-
-    <div class="card">
-      <h2>💳 O pagá ahora con tarjeta</h2>
-      <p class="ayuda">
-        Pago seguro procesado por Bancard 🔒 Recibís tus QR por WhatsApp apenas se acredita.
-      </p>
-      <div class="fila">
-        <label for="cantEntradas" style="position:absolute;left:-9999px">Cantidad de entradas</label>
-        <select id="cantEntradas" aria-label="Cantidad de entradas">
-          <option value="1">1 entrada</option>
-          <option value="2">2 entradas</option>
-          <option value="3">3 entradas</option>
-          <option value="4">4 entradas</option>
-          <option value="5">5 entradas</option>
-          <option value="6">6 entradas</option>
-        </select>
-        <a class="btn-pago" id="btnPagarTarjeta" href="#" target="_blank" rel="noopener">💳 Pagar</a>
-      </div>
-      <p class="aviso-tarjeta" id="avisoTarjeta" hidden>
-        ⚠️ Acá el pago con tarjeta es <b>uno solo, por el total</b>.
-        Para pagar en <b>4 cuotas de 20.000</b>, escribile a Dorita 👇
-        <a id="btnCuotasWA" href="#" target="_blank" rel="noopener">Quiero pagar en 4 cuotas</a>
-      </p>
-      <p class="aviso-tarjeta aviso-menores">
-        🧒 ¿Llevás menores? Anotalos por WhatsApp así entran gratis con vos.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>Cómo funciona</h2>
-      <ol class="pasos">
-        <li>Comprás tu entrada <b>por WhatsApp o con tarjeta</b>.</li>
-        <li>Te llega tu <b>QR</b> al instante, uno por entrada.</li>
-        <li>Con ese QR entrás <b>al festival</b> 🎭</li>
-      </ol>
-    </div>
-
-    <footer>
-      <span style="color:#c9a84c">Salsa Soul Studio</span> · Asunción, Paraguay<br>
-      Disfruta la vida bailando 🕺💃<br>
-      <a href="/">salsasoulstudio.com</a>
-    </footer>
-  </div>
-
-  <script>
-    // La oferta cambia sola con el mes. Fuente de verdad: agent/utils.py de Dorita
-    // (_FESTIVAL_ESQUEMA). Si cambia allá, cambia acá.
-    // Los meses de Date() van 0-indexed: 9 = octubre.
-    (function () {
-      var ESCALONES = [
-        { hasta:new Date(2026,9,1),  precio:80000,  menores:5, sigue:90000,  mesSigue:'octubre',   menoresSigue:3, cuotas:true  },
-        { hasta:new Date(2026,10,1), precio:90000,  menores:3, sigue:95000,  mesSigue:'noviembre', menoresSigue:1, cuotas:false, afiche:'/afiche-festival-2026-10.jpg' },
-        { hasta:new Date(2026,11,1), precio:95000,  menores:1, sigue:null, mesSigue:null, menoresSigue:null, cuotas:false, afiche:'/afiche-festival-2026-11.jpg' },
-        { hasta:new Date(2026,11,16,18,0),precio:95000, menores:1, sigue:null,   mesSigue:null,        menoresSigue:null, cuotas:false, afiche:'/afiche-las-elegidas-teatro-latino.jpg' },
-        { hasta:new Date(2026,11,17),precio:100000, menores:1, sigue:null,   mesSigue:null,        menoresSigue:null, cuotas:false, afiche:'/afiche-las-elegidas-teatro-latino.jpg' } // desde las 18:00 del show (Iván, 16/12/2026)
-      ];
-
-      var WA = '595971889475';
-      var MSG = '¡Hola Dorita! 🎟️ Quiero comprar mi entrada para Las Elegidas, el festival del 16 de diciembre';
-
-      var hoy = new Date();
-      var e = ESCALONES.find(function (x) { return hoy < x.hasta; }) || ESCALONES[ESCALONES.length - 1];
-      var gs = function (n) { return n.toLocaleString('es-PY').replace(/,/g, '.') + ' Gs'; };
-
-      document.getElementById('precio').textContent = gs(e.precio);
-      // El afiche trae el precio impreso: va el del mes, igual que en Dorita.
-      if (e.afiche) { document.getElementById('afiche').src = e.afiche; }
-      if (e.sigue) {
-        document.getElementById('sube').textContent =
-          '⏰ En ' + e.mesSigue + ' pasa a ' + gs(e.sigue);
-      }
-
-      document.getElementById('li-menores').querySelector('span:last-child').innerHTML =
-        '<b>Menores de 20 años gratis</b> con tu entrada';
-
-      if (e.cuotas) {
-        var liC = document.getElementById('li-cuotas');
-        liC.hidden = false;
-        liC.querySelector('span:last-child').innerHTML =
-          'Podés pagarla en <b>4 cuotas de 20.000 Gs</b>: una ahora y una el 1 de octubre, ' +
-          'el 1 de noviembre y el 1 de diciembre';
-        document.getElementById('nota-cuotas').textContent = ' y elegís pagar en cuotas';
-        // El pago con tarjeta de acá es de un solo pago: la seña de las cuotas la
-        // cobra Dorita, que es la que sabe cuántas entradas lleva la compra.
-        // Este texto es un deep-link: Dorita lo reconoce EXACTO y arranca la
-        // compra con el plan ya elegido (agent/festival_referidos.py).
-        var MSG_CUOTAS = 'Hola Dorita, quiero mi entrada para Las Elegidas en 4 cuotas 🎭';
-        document.getElementById('btnCuotasWA').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(MSG_CUOTAS);
-        document.getElementById('avisoTarjeta').hidden = false;
-      }
-
-      document.getElementById('btnWhatsApp').href =
-        'https://wa.me/' + WA + '?text=' + encodeURIComponent(MSG);
-
-      // Links de pago YA firmados (la firma cubre el monto: una por precio x cantidad).
-      // Son las mismas del home; sin la firma correcta la pasarela rechaza el link.
-      // El pago con tarjeta es SOLO al contado: la seña de las cuotas la cobra Dorita,
-      // que es la que sabe cuántas entradas y cuántos menores lleva la compra.
-      var FIRMAS = {
-        80000:  {1:'01ffa459c3158c4c',2:'9a86770c4cf3b4d6',3:'767d0a0ed81694fb',4:'20d6734681a6bc68',5:'130da362307b7367',6:'d834b79632cd5424'},
-        90000:  {1:'caf9e3ab65272467',2:'40b167f9cb64016c',3:'7163e7ad917320b2',4:'775fc7b32600825d',5:'7c8aea8abf85c388',6:'cca39d6ae948fe9d'},
-        95000:  {1:'a2f7860f43b20d25',2:'df06d9a1466fb09e',3:'a96ecde6ddcb98a4',4:'50b92c7b0b437ef7',5:'7334a2d6fd607589',6:'32e3a9c83e138be4'},
-        100000: {1:'1371e6f4e5acb57e',2:'d8b6205cd186734f',3:'d44a1343b4199523',4:'130da362307b7367',5:'64fca4c406c71cf3',6:'3c32dc46e0b586b8'}
-      };
-      var sel = document.getElementById('cantEntradas');
-      var btnPagar = document.getElementById('btnPagarTarjeta');
-
-      function armarLinkPago() {
-        var n = parseInt(sel.value, 10) || 1;
-        var sig = (FIRMAS[e.precio] || {})[n];
-        var total = e.precio * n;
-        if (!sig) { btnPagar.style.display = 'none'; return; }
-        btnPagar.textContent = '💳 Pagar ' + gs(total);
-        btnPagar.href = 'https://pago.ivanlafuente.com/pagar/salsa?monto=' + total +
-                        '&sig=' + sig + '&concepto=' + encodeURIComponent('Entrada Festival 2026');
-      }
-      sel.addEventListener('change', armarLinkPago);
-      armarLinkPago();
-    })();
-  </script>
+    <h1>Las Elegidas ya se presentó 🎭</h1>
+    <p>El festival fue el miércoles 16 de diciembre en el Teatro Latino. Las entradas ya no están a la venta.</p>
+    <p>¡Gracias a todos los que nos acompañaron! 💛</p>
+    <a class="btn wa" href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20reservar%20mi%20clase%20de%20prueba%20%F0%9F%92%83">💃 Quiero probar una clase</a>
+    <a class="btn ini" href="/">Ver clases y horarios</a>
+  </main>
 </body>
 </html>

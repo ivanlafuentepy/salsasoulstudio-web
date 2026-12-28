@@ -61,7 +61,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=20261104">
+  <link rel="stylesheet" href="style.css?v=20261228">
 
   <!-- PROMO PRIMAVERA — estilos propios de la seccion (2026).
        Van aca y no en style.css para no tocar el CSS del resto del sitio. -->
@@ -667,18 +667,20 @@
       <h2>Aranceles</h2>
       <div class="divider"></div>
 
-      <!-- Del 1/12 al 3/1 (Iván, 24/11/2026): no se cobra la cuota, se paga por clase en la academia.
-           La muestra el script de los horarios de diciembre, que también oculta .cuota-mensual. -->
+      <!-- Precios 2027 (Iván, 28/12/2026) = agent/precios.py y agent/matricula.py de Dorita. Los links de tarjeta
+           llevan firma por monto: cambiar un precio obliga a regenerar su `sig`. Hasta el 3/1 el script de los
+           horarios de diciembre muestra este aviso y oculta .cuota-mensual (los pagos de la cuota). -->
       <div class="promo-banner por-clase" style="display:none;margin:0 auto 26px">
-        💃 En <strong>diciembre no hay cuota mensual</strong>: se paga <strong>por clase, 50.000 gs</strong>, en la academia al llegar.
+        📅 Estos precios rigen desde el <strong>lunes 4 de enero de 2027</strong>. La matrícula ya la podés pagar.
       </div>
 
+      <h3 class="pricing-nivel">Básico 1, 2 y 3</h3>
       <div class="pricing-grid">
         <div class="price-card featured">
           <div class="label">⭐ Full Pass</div>
           <div class="amount">200.000 gs</div>
           <div class="unit">/ mes</div>
-          <div class="desc">Todas las clases de tu nivel — 3 días por semana</div>
+          <div class="desc">Todas las clases de Básico 1, 2 y 3</div>
           <a class="btn-festival btn-pago" target="_blank" rel="noopener"
              href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20inscribirme%20a%20Salsa%20Soul%20Studio%20%F0%9F%94%A5">🔥 Inscribirme ahora</a>
           <br>
@@ -687,37 +689,74 @@
         </div>
         <div class="price-card">
           <div class="label">1 clase por semana</div>
-          <div class="amount">150.000 gs</div>
+          <div class="amount">160.000 gs</div>
           <div class="unit">/ mes</div>
           <div class="desc">Elegís un día fijo de la semana</div>
           <a class="btn-tarjeta cuota-mensual" target="_blank" rel="noopener"
-             href="https://pago.ivanlafuente.com/pagar/salsa?monto=150000&amp;sig=452f3501492a378d&amp;concepto=Cuota+mensual">💳 Pagar con tarjeta</a>
+             href="https://pago.ivanlafuente.com/pagar/salsa?monto=160000&amp;sig=9a86770c4cf3b4d6&amp;concepto=Cuota+mensual">💳 Pagar con tarjeta</a>
+        </div>
+      </div>
+
+      <div class="promo-banner">
+        🎁 <strong>Por 40.000 gs más</strong> que el plan de una clase por semana ya tenés el <strong>FULL PASS</strong> con todas las clases de Básico.
+      </div>
+
+      <h3 class="pricing-nivel">Intermedio 1, 2 y 3</h3>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="label">1 clase por semana</div>
+          <div class="amount">200.000 gs</div>
+          <div class="unit">/ mes</div>
+          <div class="desc">Incluye todas las clases de Básico</div>
+          <a class="btn-tarjeta cuota-mensual" target="_blank" rel="noopener"
+             href="https://pago.ivanlafuente.com/pagar/salsa?monto=200000&amp;sig=d8b6205cd186734f&amp;concepto=Cuota+mensual">💳 Pagar con tarjeta</a>
+        </div>
+        <div class="price-card">
+          <div class="label">Full Pass Salsa</div>
+          <div class="amount">250.000 gs</div>
+          <div class="unit">/ mes</div>
+          <div class="desc">Todas las clases de salsa de Intermedio</div>
+          <a class="btn-tarjeta cuota-mensual" target="_blank" rel="noopener"
+             href="https://pago.ivanlafuente.com/pagar/salsa?monto=250000&amp;sig=0d71eadaef575574&amp;concepto=Cuota+mensual">💳 Pagar con tarjeta</a>
+        </div>
+        <div class="price-card featured">
+          <div class="label">⭐ Full Salsa + Bachata</div>
+          <div class="amount">280.000 gs</div>
+          <div class="unit">/ mes</div>
+          <div class="desc">Todas las clases de salsa y bachata</div>
+          <a class="btn-tarjeta cuota-mensual" target="_blank" rel="noopener"
+             href="https://pago.ivanlafuente.com/pagar/salsa?monto=280000&amp;sig=c0e860cafd87c21c&amp;concepto=Cuota+mensual">💳 Pagar con tarjeta</a>
+        </div>
+      </div>
+
+      <h3 class="pricing-nivel">Para empezar</h3>
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <div class="label">Tu primera clase</div>
+          <div class="amount">30.000 gs</div>
+          <div class="desc">Si te inscribís en Básico, te queda como matrícula.<br>Después, 60.000 gs por clase</div>
+          <a class="btn-festival btn-pago" target="_blank" rel="noopener"
+             href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20reservar%20mi%20clase%20de%20prueba%20%F0%9F%92%83">💃 Reservar mi clase</a>
         </div>
         <div class="price-card">
           <div class="label">Matrícula</div>
           <div class="amount">100.000 gs</div>
           <div class="desc">Anual</div>
+          <a class="btn-festival btn-pago" target="_blank" rel="noopener"
+             href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20pagar%20mi%20matr%C3%ADcula%20%F0%9F%8E%93">🎓 Pagar mi matrícula</a>
         </div>
         <div class="price-card">
-          <div class="label">Clase de prueba</div>
-          <div class="amount">30.000 gs</div>
-          <div class="desc">Tu primera clase</div>
+          <div class="label">Matrícula + remera</div>
+          <div class="amount">160.000 gs</div>
+          <div class="desc">Anual, con la remera <em>Mi 2do hogar</em> 👕</div>
           <a class="btn-festival btn-pago" target="_blank" rel="noopener"
-             href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20reservar%20mi%20clase%20de%20prueba%20%F0%9F%92%83">💃 Reservar mi clase</a>
+             href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20pagar%20mi%20matr%C3%ADcula%20%F0%9F%8E%93">👕 La quiero con remera</a>
         </div>
-      </div>
-
-      <div class="promo-banner">
-        🎁 <strong>Por 50.000 gs más</strong> que el plan de una clase por semana ya tenés el <strong>FULL PASS</strong> con los tres días de Salsa y Bachata.
       </div>
 
       <div class="pago-cuota-cta cuota-mensual">
-        <a class="btn-tarjeta" target="_blank" rel="noopener"
-           href="https://pago.ivanlafuente.com/pagar/salsa?monto=200000&amp;sig=d8b6205cd186734f&amp;concepto=Cuota+mensual">💳 ¿Ya sos alumno? Pagá tu Full Pass (200.000 gs)</a>
-        <a class="btn-tarjeta" target="_blank" rel="noopener"
-           href="https://pago.ivanlafuente.com/pagar/salsa?monto=150000&amp;sig=452f3501492a378d&amp;concepto=Cuota+mensual">💳 Pagá 1 clase por semana (150.000 gs)</a>
         <a class="btn-festival" target="_blank" rel="noopener"
-           href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20pagar%20mi%20cuota%20%F0%9F%92%9C">💜 O pagá por WhatsApp con Dorita</a>
+           href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20pagar%20mi%20cuota%20%F0%9F%92%9C">💜 ¿Ya sos alumno? Pagá tu cuota con Dorita</a>
         <p class="pago-nota">Con tarjeta pagás directo acá (Bancard 🔒) — por WhatsApp te atiende Dorita con transferencia o tarjeta 💛</p>
       </div>
     </div>

@@ -1069,6 +1069,14 @@ body { padding-top: var(--nav-h); }
   border-bottom: 1px solid #222;
 }
 
+.pricing-nivel {
+  text-align: center;
+  color: var(--gold-light);
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  margin: 44px 0 -14px;
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

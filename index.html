@@ -201,16 +201,16 @@
       <div class="level-card">
         <h3>Principiante 1 y 2</h3>
         <div class="schedule-item">
-          <div class="day">Miércoles</div>
-          <div class="classes">19:30h — Salsa</div>
+          <div class="day">Lunes, miércoles y viernes</div>
+          <div class="classes">18:00h — Salsa</div>
         </div>
         <div class="schedule-item">
-          <div class="day">Viernes</div>
-          <div class="classes">19:30h — Salsa</div>
+          <div class="day">Martes y jueves</div>
+          <div class="classes">19:00h — Salsa</div>
         </div>
         <div class="schedule-item">
           <div class="day">Sábados</div>
-          <div class="classes">18:30h — Salsa (salón arriba)</div>
+          <div class="classes">18:30h — Salsa</div>
         </div>
       </div>
 
@@ -281,6 +281,23 @@
       <div class="divider"></div>
       <div class="levels">
 
+      <!-- Reservas de enero abiertas el 28/12/2026 (Iván): los días de lead_menu._DIAS_PRUEBA de Dorita. -->
+      <div class="level-card" data-desde="2026-12-15" style="display:none">
+        <h3>Principiantes · desde el 4 de enero</h3>
+        <div class="schedule-item">
+          <div class="day">Lunes, miércoles y viernes</div>
+          <div class="classes">18:00h — Salsa</div>
+        </div>
+        <div class="schedule-item">
+          <div class="day">Martes y jueves</div>
+          <div class="classes">19:00h — Salsa</div>
+        </div>
+        <div class="schedule-item">
+          <div class="day">Sábados</div>
+          <div class="classes">18:30h — Salsa</div>
+        </div>
+      </div>
+
       <div class="level-card" data-hasta="2026-12-12">
         <h3>Principiante 1 y 2</h3>
         <div class="schedule-item">
@@ -334,7 +351,7 @@
       </div>
 
       </div>
-      <p class="classes-note">📌 Retomamos el <strong>lunes 4 de enero</strong> · Los horarios de enero todavía no están disponibles</p>
+      <p class="classes-note">📌 Retomamos el <strong>lunes 4 de enero</strong> · Ya podés <a href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20probar%20una%20clase%20de%20salsa" style="color:var(--gold-light);font-weight:700">reservar tu clase de prueba</a></p>
     </div>
     <script>
       (function () {
@@ -352,7 +369,10 @@
         diciembre.querySelectorAll("[data-hasta]").forEach(function (c) {
           if (hoy > c.dataset.hasta) c.style.display = "none";
         });
-        if (hoy > "2026-12-14") diciembre.querySelector("h2").textContent = "Terminamos las clases de este año";
+        diciembre.querySelectorAll("[data-desde]").forEach(function (c) {
+          if (hoy >= c.dataset.desde) c.style.display = "";
+        });
+        if (hoy > "2026-12-14") diciembre.querySelector("h2").textContent = "Volvemos el lunes 4 de enero";
         if (hoy > "2026-12-14") diciembre.querySelector(".subtitle").style.display = "none";
         if (hoy >= "2026-12-01") document.addEventListener("DOMContentLoaded", function () {
           document.querySelectorAll(".semana-regular, .cuota-mensual").forEach(function (e) { e.style.display = "none"; });

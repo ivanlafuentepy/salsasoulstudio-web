@@ -261,12 +261,15 @@
       '<li>🎄 La <b>Promo Fin de Año</b> terminó.</li>' +
       // Cierre de 2026 (Iván, 24/11): hasta el sábado 12/12 y se retoma el lunes 4/1.
       (cerrado2026() ?
-      '<li>🎄 Ya terminamos las clases de este año. Retomamos el <b>lunes 4 de enero</b>; las agendas de enero todavía no están disponibles.</li>' :
+      '<li>🎄 Ya terminamos las clases de este año. Retomamos el <b>lunes 4 de enero</b> y ya podés reservar tu lugar: ' +
+      'lunes, miércoles y viernes 18:00, martes y jueves 19:00, sábados 18:30.</li>' :
       '<li>💃 Igual te esperamos: podés venir a <b>probar</b> cuando quieras — ' +
-      'miércoles y viernes 19:30, sábados 18:30.</li>') +
+      'lunes, miércoles y viernes 18:00, martes y jueves 19:00, sábados 18:30.</li>') +
       '<li>🎟️ Tu primera clase de prueba sale <b>30.000 Gs</b>: la pagás por WhatsApp o al llegar a la academia.</li>' +
       '<li><a href="https://wa.me/595971889475?text=Hola%20Dorita!%20Quiero%20probar%20una%20clase%20de%20salsa" ' +
       'style="color:var(--gold-light);font-weight:700">📲 Escribile a Dorita por WhatsApp</a></li>';
+    // El flyer es el de la promo, con los horarios de 2026.
+    document.querySelector("img.afiche").style.display = "none";
     for (const id of ["form1", "paso2"]) {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";

@@ -196,10 +196,11 @@
     <p class="subtitle">Salsa &amp; Bachata · Para todos los niveles</p>
     <div class="divider"></div>
 
+    <!-- Horario 2027 (tablero de Iván, 28/12/2026) = config/horarios.yaml de Dorita. Se ve desde que terminaron las clases de 2026. -->
     <div class="levels semana-regular">
 
       <div class="level-card">
-        <h3>Principiante 1 y 2</h3>
+        <h3>Básico 1</h3>
         <div class="schedule-item">
           <div class="day">Lunes, miércoles y viernes</div>
           <div class="classes">18:00h — Salsa</div>
@@ -217,55 +218,64 @@
       <div class="level-card">
         <h3>Básico 2</h3>
         <div class="schedule-item">
-          <div class="day">Lunes</div>
+          <div class="day">Lunes y miércoles</div>
           <div class="classes">19:30h — Salsa</div>
         </div>
         <div class="schedule-item">
-          <div class="day">Jueves</div>
-          <div class="classes">19:30h — Salsa</div>
+          <div class="day">Viernes</div>
+          <div class="classes">19:30h — Bachata</div>
         </div>
         <div class="schedule-item">
           <div class="day">Sábados</div>
-          <div class="classes">
-            17:30h — Salsa<br>
-            18:30h — Bachata (salón abajo)
-          </div>
+          <div class="classes">17:30h — Salsa</div>
         </div>
       </div>
 
       <div class="level-card">
         <h3>Básico 3</h3>
         <div class="schedule-item">
-          <div class="day">Lunes</div>
-          <div class="classes">20:40h — Salsa</div>
+          <div class="day">Lunes y miércoles</div>
+          <div class="classes">20:30h — Salsa</div>
         </div>
         <div class="schedule-item">
-          <div class="day">Jueves</div>
-          <div class="classes">20:40h — Salsa</div>
+          <div class="day">Viernes</div>
+          <div class="classes">19:30h — Bachata</div>
         </div>
         <div class="schedule-item">
           <div class="day">Sábados</div>
-          <div class="classes">
-            16:00h — Salsa<br>
-            16:00h — Bachata
-          </div>
+          <div class="classes">16:00h — Salsa</div>
         </div>
       </div>
 
       <div class="level-card">
-        <h3>Intermedio</h3>
+        <h3>Intermedio 1</h3>
         <div class="schedule-item">
-          <div class="day">Intermedio 2 · Grupo A</div>
-          <div class="classes">Martes y Jueves · 20:15 a 22:00h</div>
+          <div class="day">Lunes y miércoles</div>
+          <div class="classes">21:30h — Salsa</div>
         </div>
         <div class="schedule-item">
-          <div class="day">Intermedio 2 · Grupo B</div>
-          <div class="classes">Martes y Jueves · 19:15 a 21:00h</div>
+          <div class="day">Viernes</div>
+          <div class="classes">20:30h — Bachata</div>
         </div>
-        <!-- Intermedio 1 los sábados desde el 07/11/2026 (Iván, 03/11) -->
         <div class="schedule-item">
-          <div class="day">Intermedio 1</div>
-          <div class="classes">Sábados · 15:00h — Salsa (desde el 7/11)</div>
+          <div class="day">Sábados</div>
+          <div class="classes">15:00h — Salsa</div>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <h3>Intermedio 2 y 3</h3>
+        <div class="schedule-item">
+          <div class="day">Martes (salsa) y jueves (bachata)</div>
+          <div class="classes">19:15h — Ladies</div>
+        </div>
+        <div class="schedule-item">
+          <div class="day">Intermedio 2 · martes y jueves</div>
+          <div class="classes">20:00h — Pareja</div>
+        </div>
+        <div class="schedule-item">
+          <div class="day">Intermedio 3 · martes y jueves</div>
+          <div class="classes">21:00h — Pareja</div>
         </div>
       </div>
 
@@ -280,23 +290,6 @@
       <p class="subtitle">Las clases regulares van hasta el lunes 30 de noviembre · En diciembre no hay clases regulares de bachata</p>
       <div class="divider"></div>
       <div class="levels">
-
-      <!-- Reservas de enero abiertas el 28/12/2026 (Iván): los días de lead_menu._DIAS_PRUEBA de Dorita. -->
-      <div class="level-card" data-desde="2026-12-15" style="display:none">
-        <h3>Principiantes · desde el 4 de enero</h3>
-        <div class="schedule-item">
-          <div class="day">Lunes, miércoles y viernes</div>
-          <div class="classes">18:00h — Salsa</div>
-        </div>
-        <div class="schedule-item">
-          <div class="day">Martes y jueves</div>
-          <div class="classes">19:00h — Salsa</div>
-        </div>
-        <div class="schedule-item">
-          <div class="day">Sábados</div>
-          <div class="classes">18:30h — Salsa</div>
-        </div>
-      </div>
 
       <div class="level-card" data-hasta="2026-12-12">
         <h3>Principiante 1 y 2</h3>
@@ -372,12 +365,15 @@
         diciembre.querySelectorAll("[data-desde]").forEach(function (c) {
           if (hoy >= c.dataset.desde) c.style.display = "";
         });
-        if (hoy > "2026-12-14") diciembre.querySelector("h2").textContent = "Volvemos el lunes 4 de enero";
-        if (hoy > "2026-12-14") diciembre.querySelector(".subtitle").style.display = "none";
+        if (hoy > "2026-12-14") {   // queda solo el renglón de reservar; el «desde cuándo» va arriba de la grilla
+          diciembre.querySelectorAll("h2, .subtitle, .divider").forEach(function (e) { e.style.display = "none"; });
+          document.querySelector("#clases > .subtitle").textContent = "📅 Horarios desde el lunes 4 de enero de 2027";
+          document.querySelector("#clases > .classes-note").textContent = "⏱ Cada clase dura aproximadamente una hora";
+        }
         if (hoy >= "2026-12-01") document.addEventListener("DOMContentLoaded", function () {
-          document.querySelectorAll(".semana-regular, .cuota-mensual").forEach(function (e) { e.style.display = "none"; });
+          // Desde el 15/12 no queda ninguna clase de 2026: se muestra la grilla de enero (con «desde el lunes 4» arriba).
+          document.querySelectorAll(hoy > "2026-12-14" ? ".cuota-mensual, .solo-diciembre" : ".semana-regular, .cuota-mensual").forEach(function (e) { e.style.display = "none"; });
           document.querySelector(".por-clase").style.display = "";
-          if (hoy > "2026-12-14") document.getElementById("afiches").style.display = "none";   // no queda ninguno para mostrar
         });
         if (hoy < "2026-12-01") diciembre.querySelector("h2").style.marginTop = "50px";
       })();
@@ -396,13 +392,13 @@
           <img data-afiche="horario_diciembre" src="afiches-horarios/horario_diciembre__negro.jpg" alt="Horarios especiales de salsa, diciembre 2026: lunes 7 y 14, sábados 5 y 12" loading="lazy">
         </div>
         <div class="afiche-card semana-regular" onclick="openLightbox(this)">
-          <img data-afiche="horario_p1" src="afiches-horarios/horario_p1__negro.jpg" alt="Horarios Principiante 1 y 2" loading="lazy">
+          <img data-afiche="horario_p1" src="afiches-horarios/horario_p1__negro.jpg" alt="Horarios de principiantes, Básico 1" loading="lazy">
         </div>
         <div class="afiche-card semana-regular" onclick="openLightbox(this)">
-          <img data-afiche="horario_niveles" src="afiches-horarios/horario_niveles__negro.jpg" alt="Horarios Principiante 1 y 2, Básico 2 y Básico 3" loading="lazy">
+          <img data-afiche="horario_niveles" src="afiches-horarios/horario_niveles__negro.jpg" alt="Horarios Básico 1, Básico 2 y Básico 3" loading="lazy">
         </div>
         <div class="afiche-card semana-regular" onclick="openLightbox(this)">
-          <img data-afiche="horario_intermedio" src="afiches-horarios/horario_intermedio__negro.jpg" alt="Horarios Intermedio 1 y 2" loading="lazy">
+          <img data-afiche="horario_intermedio" src="afiches-horarios/horario_intermedio__negro.jpg" alt="Horarios Intermedio 1, 2 y 3 y Ladies" loading="lazy">
         </div>
       </div>
     </div>
@@ -419,7 +415,7 @@
       var dias = Math.round((Date.parse(hoy) - Date.parse("2026-11-30")) / 86400000);
       var tema = ["negro", "azul", "naranja", "blanco"][((dias % 4) + 4) % 4];
       document.querySelectorAll("img[data-afiche]").forEach(function (i) {
-        i.src = "afiches-horarios/" + i.dataset.afiche + "__" + tema + ".jpg";
+        i.src = "afiches-horarios/" + i.dataset.afiche + "__" + tema + ".jpg?v=2027";
       });
     })();
   </script>

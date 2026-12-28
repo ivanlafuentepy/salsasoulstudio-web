@@ -391,7 +391,7 @@
     </div>
 
     <h2 class="seccion-titulo">Talles disponibles 📏</h2>
-    <p class="seccion-sub">Del 34 al 40, con medios talles · Sneaker: del 35 al 40</p>
+    <p class="seccion-sub">Del 34 al 40, con medios talles · Sneaker: del 35 al 42</p>
     <div class="chips" id="chipsTalles"></div>
 
     <h2 class="seccion-titulo" id="comprar">Comprá tu par ✍️</h2>
@@ -467,17 +467,18 @@
     // si cambia la SEÑA hay que recalcular la firma con LINK_SECRET)
     const SIG_SENA = "452f3501492a378d";
     // Un modelo con `monto` se paga entero: su firma sale igual, con ese monto.
-    // `talles` limita los que existen de ese modelo; sin él, son todos los de TALLES.
+    // `talles` limita los que existen de ese modelo; sin él, son los de TALLES_CASA.
     const MODELOS = {
       BOTITA_NEGRO: { producto: "BOTITA", color: "NEGRO", nombre: "Botita negra" },
       ZAPATO_BEIGE: { producto: "ZAPATO", color: "DORADO BEIGE", nombre: "Zapato beige dorado" },
       ZAPATO_NEGRO: { producto: "ZAPATO", color: "NEGRO", nombre: "Zapato negro" },
       SNEAKER_BLANCO: { producto: "SNEAKER", color: "BLANCO", nombre: "Sneaker blanco",
                         monto: 390000, sig: "e9a08ce8e1adc9c2",
-                        talles: ["35", "36", "37", "38", "39", "40"],
+                        talles: ["35", "36", "37", "38", "39", "40", "41", "42"],
                         nota: "Horma angosta: te recomendamos pedir un talle más 😊" },
     };
-    const TALLES = ["34", "34.5", "35", "35.5", "36", "36.5", "37", "37.5", "38", "38.5", "39", "39.5", "40"];
+    const TALLES_CASA = ["34", "34.5", "35", "35.5", "36", "36.5", "37", "37.5", "38", "38.5", "39", "39.5", "40"];
+    const TALLES = [...TALLES_CASA, "41", "42"];   // 41 y 42: solo el Sneaker
     const talleBonito = (t) => t.endsWith(".5") ? t.replace(".5", "½") : t;
 
     // Lightbox de la galería
@@ -490,7 +491,7 @@
 
     // Chips informativos de talles
     const chips = document.getElementById("chipsTalles");
-    TALLES.forEach((t) => chips.insertAdjacentHTML("beforeend", `<span>${talleBonito(t)}</span>`));
+    TALLES_CASA.forEach((t) => chips.insertAdjacentHTML("beforeend", `<span>${talleBonito(t)}</span>`));
 
     // Chips de talle del formulario
     const opTalle = document.getElementById("opTalle");
@@ -512,7 +513,7 @@
         if (d.ok) stock = (d.stock || {})[`${modelo.producto}|${modelo.color}`] || null;
       } catch (e) { /* sigue con los talles del modelo */ }
       if (yo !== pintadaVigente) return;   // ya eligió otro modelo mientras esperaba
-      const existen = modelo.talles || TALLES;
+      const existen = modelo.talles || TALLES_CASA;
       TALLES.forEach((t) => {
         const el = document.getElementById(`talle${t.replace(".", "_")}`);
         const hay = existen.includes(t) && (!stock || (stock[t] || 0) > 0);
